@@ -44,7 +44,7 @@ the author's history and skills. It is not a revival.
   pages. Not to `mailto:` or `news:` links.
 - **Exception:** links deliberately added or kept after checking where
   they lead today (currently the COMPUTE! review and Wikipedia in
-  `game1.htm`). Record each exception in `CHANGES.md`.
+  `game1.html`). Record each exception in `CHANGES.md`.
 
 ## TBD markers
 

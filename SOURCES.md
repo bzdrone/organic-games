@@ -9,40 +9,40 @@ Pages marked edited differ from the archived copy; see
 
 | File | Archived | Edited | SHA-256 |
 |---|---|---|---|
-| `airsrc.htm` | 2003-12-09 | yes | `c20531d00f022b70…` |
-| `bomb1.htm` | 2005-01-28 | no | `7f1bb086fdfb0e0f…` |
-| `book1.htm` | 2003-12-09 | yes | `67dd59d308c28f28…` |
-| `book2.htm` | 2003-12-09 | yes | `3fee128296123192…` |
-| `book3.htm` | 2003-12-09 | yes | `7d3c212ea30e16c8…` |
-| `bullet1.htm` | 2005-01-19 | yes | `cb91a3ac1a217a65…` |
-| `bz2.htm` | 2002-06-05 | yes | `8a54a5b609b911a3…` |
-| `camera1.htm` | 2001-05-01 | yes | `1bceb4bbcd3ffc82…` |
-| `clock1.htm` | 2001-05-01 | yes | `8c43ded293cf3d56…` |
-| `font1.htm` | 2001-05-01 | yes | `963b7cc329cd7e4e…` |
-| `game1.htm` | 2004-02-10 | yes | `1edc08b4afc92f12…` |
-| `game1p1.htm` | 2004-02-09 | no | `899d4e99a43df77e…` |
-| `game1p2.htm` | 2004-02-09 | no | `c7270d93d567053e…` |
-| `game1p3.htm` | 2004-07-18 | no | `eb85a2b566f3d471…` |
-| `gameco.htm` | 2002-04-01 | yes | `aa715ed8f1f30b5c…` |
-| `gameparts.htm` | 2004-07-19 | no | `fd6d926d8455e808…` |
-| `help.htm` | 2004-07-20 | yes | `e46739db204f8513…` |
-| `imgfile1.htm` | 2001-05-01 | no | `13690e20aef4f025…` |
-| `index.htm` | 2002-02-08 | yes | `3f042b19945752fe…` |
-| `logic1.htm` | 2001-05-02 | no | `8bc53f5127cd6925…` |
-| `misc.htm` | 2004-07-20 | yes | `902c5e767ae6b070…` |
-| `moveserv.htm` | 2005-01-20 | yes | `9bad6e18a76ed137…` |
-| `mp.htm` | 2004-07-21 | yes | `648a821a90bba9e9…` |
-| `options1.htm` | 2004-07-23 | yes | `2434435d28307138…` |
-| `open.htm` | 2004-07-22 | no | `fd2809a7e8e14849…` |
-| `recruit.htm` | 2005-01-06 | yes | `e65427c7066ea148…` |
-| `rules5.htm` | 2005-01-16 | no | `639ce8ce358a73ae…` |
-| `servserv.htm` | 2005-01-20 | yes | `b55b1cf42a3b09d1…` |
-| `setting1.htm` | 2005-01-26 | yes | `feb55bbddf4ed91c…` |
-| `shell1.htm` | 2005-01-27 | no | `e769e2ef39117a58…` |
-| `splash1.htm` | 2005-01-28 | no | `32259346755dfbed…` |
-| `tool1.htm` | 2005-01-17 | yes | `482d139953500aae…` |
-| `tool2.htm` | 2005-01-18 | no | `15f148fe33b4925e…` |
-| `video1.htm` | 2001-05-05 | yes | `bd6188a908ed31f8…` |
+| `airsrc.html` | 2003-12-09 | yes | `c20531d00f022b70…` |
+| `bomb1.html` | 2005-01-28 | yes | `f374c1d18d1de80f…` |
+| `book1.html` | 2003-12-09 | yes | `67dd59d308c28f28…` |
+| `book2.html` | 2003-12-09 | yes | `3fee128296123192…` |
+| `book3.html` | 2003-12-09 | yes | `7d3c212ea30e16c8…` |
+| `bullet1.html` | 2005-01-19 | yes | `7dd7f3491f422ffb…` |
+| `bz2.html` | 2002-06-05 | yes | `9a368b1c0e715216…` |
+| `camera1.html` | 2001-05-01 | yes | `207cade91174bbf0…` |
+| `clock1.html` | 2001-05-01 | yes | `13d9dc122fc8db8e…` |
+| `font1.html` | 2001-05-01 | yes | `c5f4935cee1550e2…` |
+| `game1.html` | 2004-02-10 | yes | `7a5816df77aca563…` |
+| `game1p1.html` | 2004-02-09 | yes | `fcc061e8bf31f995…` |
+| `game1p2.html` | 2004-02-09 | yes | `1d42cb64d1e90a85…` |
+| `game1p3.html` | 2004-07-18 | yes | `e0b342a222b469be…` |
+| `gameco.html` | 2002-04-01 | yes | `0520ae22e93316de…` |
+| `gameparts.html` | 2004-07-19 | yes | `8809340480e36d6c…` |
+| `help.html` | 2004-07-20 | yes | `0c53852ffd2862fa…` |
+| `imgfile1.html` | 2001-05-01 | no | `13690e20aef4f025…` |
+| `index.html` | 2002-02-08 | yes | `65baa3468b3071e9…` |
+| `logic1.html` | 2001-05-02 | no | `8bc53f5127cd6925…` |
+| `misc.html` | 2004-07-20 | yes | `902c5e767ae6b070…` |
+| `moveserv.html` | 2005-01-20 | yes | `03dffe4ec8dca65a…` |
+| `mp.html` | 2004-07-21 | yes | `901ac38e449e9b88…` |
+| `options1.html` | 2004-07-23 | yes | `d2580f17603202cd…` |
+| `open.html` | 2004-07-22 | yes | `c0912cd0f0b88d5b…` |
+| `recruit.html` | 2005-01-06 | yes | `e65427c7066ea148…` |
+| `rules5.html` | 2005-01-16 | no | `639ce8ce358a73ae…` |
+| `servserv.html` | 2005-01-20 | yes | `03111ccad382a691…` |
+| `setting1.html` | 2005-01-26 | yes | `351d2daf53d82494…` |
+| `shell1.html` | 2005-01-27 | yes | `20f6dfdb7764ad3d…` |
+| `splash1.html` | 2005-01-28 | no | `32259346755dfbed…` |
+| `tool1.html` | 2005-01-17 | yes | `a2345e3327333949…` |
+| `tool2.html` | 2005-01-18 | yes | `0a39269e4ec74189…` |
+| `video1.html` | 2001-05-05 | yes | `a4eeccd123164a04…` |
 
 ## Placeholders
 
@@ -50,7 +50,7 @@ These pages existed on the original site but are replaced by placeholders.
 
 | File | SHA-256 |
 |---|---|
-| `chuck1.htm` | `defd719786255a75…` |
-| `chris1.htm` | `d05411b6424f5ca0…` |
-| `steve1.htm` | `02810d7c847b114e…` |
-| `trent1.htm` | `9a8561d22f182330…` |
+| `chuck1.html` | `defd719786255a75…` |
+| `chris1.html` | `d05411b6424f5ca0…` |
+| `steve1.html` | `02810d7c847b114e…` |
+| `trent1.html` | `9a8561d22f182330…` |
