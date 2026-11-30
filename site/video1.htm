@@ -1,0 +1,42 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Video</title>
+</head>
+
+<body bgcolor="#ffffff">
+
+<h4>Video Device</h4>
+
+<p>The video device is used to put graphics onto the screen. I
+have provided a base class called GraphicsDevice which can be a
+common parent to the video device and a different graphics device
+for drawing to an offscreen image. This project will be 8 bit
+graphics only and all textures will be assumed to have the same
+palette. We need functions for setting the palette. Loading
+sprite images and drawing sprite images. Multiple sprites can be
+stored in each image. See the header files 'GraphicsDevice.h' and
+'Video.h' for more details.</p>
+
+<pre>void test(void)
+{
+	Image *image;
+	Palette *pal;
+	ImageFile::Load("sprites", image, pal);
+	video-&gt;SetPalette(pal);
+	int tId = video-&gt;LoadTexture(image);
+	int sId = video-&gt;AddSprite(tID, 0, 0, 16, 16);
+	video-&gt;DrawSprite(sId, 20, 30);
+}</pre>
+
+<p>This project was done under these <A href="rules3.htm">rules</a>.
+It started with this <A href="game1_3s.zip">code</a> and finished
+with this <A href="game1_3f.zip">code</a>. 
+It was worth 8 EP.</p>
+
+<p><i>[Post mortems are not included in this archive.]</i></p>
+</body>
+</html>

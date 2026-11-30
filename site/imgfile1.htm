@@ -1,0 +1,34 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>ImageFile</title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<p>ImageFile</p>
+
+<p>An ImageFile is a file containing an Image and a Palette. All
+we need right now is a static method to read in the image and the
+palette from a named file. The file format should probably be
+tga, pcx, or png but we should leave this choice transparent to
+client code.</p>
+
+<pre>void test(void)
+{
+	Image *image;
+	Palette *pal;
+	ImageFile::Read(&quot;sprites&quot;, image, pal);
+}</pre>
+
+<p>3/22/00 - I did a simple version of ImageFile to read in a PCX
+file. There is no strong need to upgrade this for the purposes of
+Game1 but If you are interested you are welcome to take on
+improving this reader and adding a writer as a project.</p>
+
+<p>&nbsp;</p>
+</body>
+</html>

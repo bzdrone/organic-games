@@ -1,0 +1,69 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Options</title>
+</head>
+
+<body bgcolor="#ffffff">
+
+<h3>Options</h3>
+
+<p>Options are variables which are not hard coded into the
+executable but specified at runtime. They may be set from the
+command line or loaded from config files. We need at least 3
+functions to start out with: one to load options from a config
+file, another to get the value of an integer, and another to get
+the value of a string. They should all be static member
+functions. See the file 'Options.h' for more details.</p>
+
+<pre>#include "Options.h"
+
+void test(void)
+{
+	Options::Load("mission1");
+	char *name;
+	int startX, startY;
+	Options::Get("mission1/start/name", name);
+	Options::Get("mission1/start/x", startX);
+	Options::Get("mission1/start/y", startZ);
+}</pre>
+
+<p>The file format can be like windows ini files but this should
+be transparent to the client code. The variable naming convention
+should be
+"&lt;file&gt;/&lt;section&gt;/&lt;variable&gt;".</p>
+
+<p>The file Options.cpp contains a minimal implementation. It
+could use lots of improvements for speed and memory usage.</p>
+
+<h4>Pass 2</h4>
+
+<p>Now we need the ability to Set variables and Save them out .
+Something like this:</p>
+
+<p>void OptionsTest(void)<br>
+{<br>
+Options::Set("options/global/x", 5);<br>
+Options::Set("options/global/y", 20);<br>
+Options::Set("options/sect1/label",
+"label_1");<br>
+Options::Save("options");<br>
+}</p>
+
+<p><A href="steve1.htm">Steve</A>
+is going to do this project. Thanks Steve. The code to start from
+is <A href="game1_6s.zip">here</A>. The rules to follow are <A
+ href="rules4.htm" >here</A>.</p>
+<P>This <A href="game1_6f.zip">zip</A> contains the finished version. It is 
+worth 8 ep.</P>
+<H4>Pass 3</H4>
+<P>This will be a complete rewrite for optimization reasons. 
+Steve is probably going to do pass 3. Steve has finished pass 3 and the code is 
+<A href="game1_7f.zip">here</A>            
+    .</P>
+<p><i>[Post mortems are not included in this archive.]</i></p>
+</body>
+</html>

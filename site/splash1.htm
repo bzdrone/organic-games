@@ -1,0 +1,43 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Dispatcher</title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<h3>Splash</h3>
+
+<p>A small dispatcher program should take care of loading the
+shell and game programs as needed. It will typically run the
+shell Java app first and then run the game to play a particular
+level. This program can do initial checks to verify that the java
+vm is available and that dlls needed by the game are available
+like winsock, directx, or whatever. If we were a CD based game,
+this is the app that would auto start. As it stands this will be
+the App that the user launches. If java is not available pop up a
+dialog describing how to get it and then launch the game as if
+the shell had run and the user choose to run mission1.</p>
+
+<p>Projects</p>
+
+<ol>
+    <li>Write a program that launches a java app.</li>
+    <li>Add Save function to Options.h to allow dumping settings
+        to files to comunicate data between splash, shell, and
+        game</li>
+    <li>Add code to launch the game executable.</li>
+    <li>Add code to loop and dispatch based on the contents of
+        dispatch.ini.</li>
+    <li>Add code to check system config and write to machine.ini
+        for use by the shell and the game. Include processor
+        type, memory info, os version, sound caps, video caps,
+        presence of winsock, directx, java.</li>
+</ol>
+
+<p>Here is some <a href="splash1_1s.zip">code</a> to start with.</p>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Shell</title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<h3>Game 2 Shell</h3>
+
+<h4>Overview</h4>
+
+<p>The shell lets the player set options, launch single player
+missions, setup multiplayer missions, and quit. For now we just
+want a simple window to come up that lets the player choose a
+mission or exit the game.</p>
+
+<p>Most games integrate the shell and game code into one
+executeable but some cool things can be done by separating into
+multiple executables.</p>
+
+<ol>
+    <li>the game engine logic is simpler.</li>
+    <li>the different parts of the game can be written with
+        different technolgies that might be easier to work with
+        like java, visual basic, or perl.</li>
+    <li>Different executables can be loaded based on system
+        configuration.</li>
+</ol>
+
+<h4>Projects</h4>
+
+<p>1. Write a java program that opens a window that allows the
+user to choose a mission or exit the game. When a choice is made,
+the request should be written to a file called splash.ini. The
+spash program will read this file to decide what to do next.</p>
+
+<p>An exit request might look like:<br>
+[request]<br>
+action=&quot;quit&quot;</p>
+
+<p>A mission launch might look like:<br>
+[request]<br>
+action=&quot;run&quot;<br>
+[run]<br>
+mission=&quot;mission1&quot;</p>
+
+<p>Thats all there is to this project. This project will be done
+following these <a href="rules4.htm">rules</a>. Here is some <a
+href="shell1_1s.zip">code</a> to start from.</p>
+</body>
+</html>

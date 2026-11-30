@@ -1,0 +1,254 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<title>Battlezone 2</title>
+</head>
+
+<body bgcolor="#ffffff">
+
+<!-- TBD: "Up a level" points to index.html, which is not in the archive (the home page is index.htm); decide whether to change the link -->
+<h4><A href="index.html">Up a level</A></h4>
+
+<h2>Battlezone 2</h2>
+
+<p>Other sites deal with BZ2 in general. I will focus on mission
+scripting. I am also working on a description of the <A
+ href="mp.htm" >multiplayer</A> technique we used. 
+Nathan has some info on multiplayer, check out his <A 
+href="http://www.visi.com.invalid/~user-removed/games/index.html">site</A>   .</p>
+
+<p>If you are interested in making computer games with me, check
+out <A href="gameco.htm">Organic Games</A>.</p>
+
+<h4>General Sites</h4>
+
+<dir>
+    <li><a href="http://www.teambattlezone.com.invalid/">TBZ Home</a></li>
+    <li><a href="http://dynamic.gamespy.com.invalid/~user-removed/forum/forum.php?tf=pbz">The Battlezone2 Community Boards</a></li>
+    <li><a href="http://www.dutch-boy.com.invalid/cgi-bin/yabb/YaBB.cgi">Dutch-Boy's Forum</a></li>
+    <li><a href="http://dynamic3.gamespy.com.invalid/~user-removed/pandemicia/Ultimate.cgi">PANDEMICIA</a></li>
+    <li><a
+        href="http://216.167.61.130.invalid/cgi-bin/ubb/Ultimate.cgi?action=intro">Dead BZ2
+        Discussion</a></li>
+    <li><a href="http://www.pandemicstudios.com.invalid">Pandemic</a>
+    <li><a href="http://www.pandemic.net.invalid/cgi-bin/ubb/Ultimate.cgi?action=intro&BypassCookie=true/">Dead Pandemic Board</a></li>
+    <li><a href="http://www.bz2.com.invalid/">BZ2.com</a>
+    <li><a href="http://www.planetbattlezone.com.invalid/">PlanetBattlezone</a></li>
+    <li><a href="http://www.loc-clan.com.invalid/">LOC Clan</a></li>
+	<li><a href="http://bzf.nucleardays.com.invalid/">Battlezone Federation</a></li>
+	<li><a href="http://xcs.rockin.net.invalid/ometiklon.htm">Flirst Ömeti'kloñ's BATTLEZONE INTERFACE</a></li>
+	<li><a href="http://www.bellnet.com.invalid/user-removed/bzcg/">Battlezone Cartographers Guild</a></li>
+</dir>
+<h4>Map and Mod Sites</h4>
+
+<dir>
+    <li><a
+        href="http://www.planetbattlezone.com.invalid/files/editor.shtml">http://www.planetbattlezone.com/files/editor.shtml</a>
+    <li><a
+        href="http://www.planetbattlezone.com.invalid/launchpad/bz2maps.htm">http://www.planetbattlezone.com/launchpad/bz2maps.htm</a>
+    <li><a href="http://www.insomniax.net.invalid/bz2editing/faq/images/">http://www.insomniax.net/bz2editing/faq/images/</a>
+    <li><a href="http://www.planetbattlezone.com.invalid/maproom/">The
+        Map Room</a>
+    <li><a href="http://www.bz2.com.invalid/hangar">BZ Hanger</a></li>
+    <li><a href="http://www.planetbattlezone.com.invalid/modifier/">Modifier</a></li>
+	<li><a href="http://www.bumblbee.demon.co.uk.invalid/bzone/">BZFrac</a></li>
+</dir>
+<h4>Discussion Boards</h4>
+
+<dir>
+    <li><a href="http://www.insomniax.net.invalid/">Insomniax</a>
+    <li><a href="http://bz2edit.cjb.net.invalid/">bz2edit</a></li>
+</dir>
+
+<h4>Making Multiplayer Maps</h4>
+
+<p>The easiest way is to copy an existing one by opening it an
+then saving it out with a new name.</p>
+
+<p>% bzone /win /noscript /edit quarry.bzn</p>
+
+<p>use control-s to bring up the save file dialog. choose a new
+name for the mission.</p>
+
+<p>A multiplayer map needs:<br>
+an .inf file to ...<br>
+a .odf file to ...<br>
+spawn points<br>
+</p>
+
+<h3>Making Instant Action Maps</h3>
+
+<p>&lt;i will get to this someday&gt;</p>
+
+<h3>Making AIPs</h3>
+
+<p>Many single player missions and all instant action missions
+use AIP files to control what goals the AI will try to persue. A
+mission script can load an AIP using 'SetPlan'. AIP files are
+layed out as follows:</p>
+
+<p>The [start] section is used to set some global values like the
+name of the construction rig class and the name of the scavenger
+class.</p>
+
+<p>The [match] section is used to describe the possible force
+matches between each enemy vehicle type and an appropriate
+response force.</p>
+
+<p>The other sections, usually called [Plan1] through
+[Plan&lt;n&gt;] describe various goals like resource collection,
+attacks, defends, etc.</p>
+
+<p>Look at the AIPs that come with the game in the
+data\missions\instant directory for examples.</p>
+
+<p>I will try to put more details here later.</p>
+
+<h3>Scripting</h3>
+
+<p>This is the file to get you started <a
+ href="http://www.pandemicstudios.com.invalid/bzii/bz2script.zip">bz2script.zip</a>.
+You need MS Visual C++ 5 or 6 to build mission DLLs. I have spent
+many hours trying to figure out how to use GNU tools to build
+mission dlls but I could not figure out a way for GCC to use
+Visual C++ name mangling so DLL calls to the bzone executable
+don't have matching names after mangling by the compilers. If I
+had realized this much earlier I would have changed the calls to
+be "C" only which doesn't do complicated name mangling
+but it is too late for this change now.</p>
+
+<p>Starting the game for mission editing: bzone /win /nointro
+/noscript /edit btest.bzn</p>
+
+<p>Use ctrl-e to enter the editor and ctrl-e again to go back to
+the sim.</p>
+
+<p>Press shift-f9 to enter the ai view. The menus are controlled
+by the number keys. Press "1" followed by "2"
+to enter path edit mode. Press "1" followed by
+"3" to enter object edit mode. Press "tab" to
+cancel a mode.</p>
+
+<p>Paths are created by left clicking to add path points, right
+clicking to close off the current path. If a path is selected,
+its name is displayed in the lower right corner and the last
+point of the path can be deleted by pressing the 'delete' key. If
+you left click in the rectangle in the lower left corner, a
+dialog box will come up where you can change the name of the
+path. Make sure you have run with /win on the command line
+because windows dialog boxes don't always come up in full screen
+mode.</p>
+
+<h3>Documentation by Example</h3>
+
+<p>My latest sample script is <A href="btest.zip">btest.zip</A>.</p>
+
+<pre>// build object
+Handle h = BuildObject("fvsent", 2, "spawn1");</pre>
+
+<p>This will create an object of type "fvsent" on team
+2 at the first point of path "spawn1". The handle of
+the new object will be stored in a handle called "h"</p>
+
+<hr>
+
+<pre>// timer
+if (!timerStarted) {
+	timerStarted = true;
+	startTime = GetTime();
+} else {
+	// has 100 seconds passed?
+	if (GetTime() &gt; startTime + 100) {
+		SucceedMission(GetTime() + 5)
+	}
+}</pre>
+
+<p>This will start a timer and win the mission after the timer
+expires.</p>
+
+<hr>
+
+<pre>// distance from point
+if (!checkPoint1 &amp;&amp; (GetDistance(player, "race_path", 0) &lt; 20) {
+	checkPoint1 = true;
+}<font face="Times New Roman">
+</font>if (!checkPoint2 &amp;&amp; (GetDistance(player, "race_path", 1) &lt; 20) {
+	checkPoint2 = true;
+}
+if (!checkPoint3 &amp;&amp; (GetDistance(player, "race_path", 2) &lt; 20) {
+	checkPoint3 = true;
+}
+</pre>
+
+<p>This monitors the player's progress along a path called
+"race_path".</p>
+
+<hr>
+
+<pre>Dropoff(recyclerVehicle, "recy_drop");</pre>
+
+<p>This tells a recycler that has not deployed yet to go to
+"recy_drop" and deploy. Make sure that this location is
+OK to build on.</p>
+
+<hr>
+
+<h3>Documentaion by Q and A</h3>
+
+<p>Q: I went to edit my map and ran bzone.exe with the /NOSCRIPT
+switch set. When it started up, the inital mission objectives
+were visible on the screen as well as several dynamically created
+units so I know some of my mission dll executed. What the heck?</p>
+
+<p>A: You are probably trying to create things in the Setup()
+method of your class. Setup() executes even if the /NOSCRIPT
+option is specified while Execute() does not.</p>
+
+<hr>
+
+<p>Q: Why doesn't my recy deploy when I use Deploy().</p>
+
+<p>A: Try Dropoff(). It takes a handle to the recycler and the
+name of a path. The first point of the path must be an acceptable
+place to deploy.</p>
+
+<hr>
+
+<p>Q: Why doesn't my Recy build a scav when I know it's got scrap
+and I give it the following command: Build( recy,
+"fvscav");</p>
+
+<p>A: Because it is expecting another command to tell it to
+really start building. The bad news is that this command was
+never put in ScriptUtils.h so it cant be done by a script. I
+never noticed this because we don't do it in any of our missions.
+The only work around is to use AIPs to build things from the
+recycler and factory. I've done this in my latest sample mission <A
+ href="btest.zip" >btest.zip</A>.</p>
+
+<hr>
+
+<p>Q: Why doesn't my Constructor build something when I give it a
+build() command?</p>
+
+<p>A: You need to send a Build command to tell it what to build
+and then on the next frame send it a Dropoff command to tell it
+where to build. See the example section above for some sample
+code.</p>
+
+<hr>
+
+<p>Q: What's the IFace stuff for?</p>
+
+<p>A: It allows you to get and set variables from the interface
+code that the Shell and Console are built on. If you modify alot
+of config files you can put up your own interfaces and set up
+variables that you can then query from within a mission. You
+could probably use these features to build your own campaign.</p>
+
+<hr>
+<p><i>[Questions and answers written by others are not included in this archive.]</i></p>
+</body>
+</html>

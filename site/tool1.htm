@@ -1,0 +1,67 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Tool 1</title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<h3>Tool 1</h3>
+
+<p>This tool converts a group of 32 bit sprite sheets into a
+(hopefully) smaller group of 8 bit sprite sheets where the
+resulting sprite sheets all have the same palette and the sprites
+are packed as closely as possible.</p>
+
+<p>This project was done by <a href="steve1.htm">Steve</a>.</p>
+
+<p>Here is a possible implementation in psuedo code.</p>
+
+<pre>// create common palette
+reset color reducer
+for each input image file
+	read image from file
+	for each pixel in image
+		add pixel color to color reducer
+get palette from color reducer
+// convert to common palette and pack sprites
+reset sprite packer
+for each input image file
+	read image from file
+	get 8 bit image from 32 bit image using palette
+	for each sprite in this image
+	add sprite to packer
+// save out packed 8 bit sheets
+for each packed sheet
+	write image to file
+write sprite defs to file</pre>
+
+<p>Here is a project with some header files to start from - <a
+href="tool1_1s.zip">zip</a>. I've only included headers for the
+pieces I'd like to be able to reuse at some point.</p>
+
+<p>The color reducer class takes a bunch of samples and chooses a
+set of 256 colors to best represent the samples. I will try to
+find links to discussions on how to choose good colors or you can
+pass on this problem and always have the color reducer return a
+standard color table (6x6x6 in rgb space).</p>
+
+<p>I think this project is worth 16ep if you don't do the
+automatic color reduction and 24ep if you do.</p>
+
+<p>Steve did a version without automatic color reduction. Here is
+the <a href="tool1_1f.zip">code</a>.</p>
+
+<h4>Potential Future Enhancements</h4>
+
+<p>Read TGA</p>
+
+<p>Automatic Palette Selection</p>
+
+<p>Dithering</p>
+<p><i>[Post mortems are not included in this archive.]</i></p>
+</body>
+</html>

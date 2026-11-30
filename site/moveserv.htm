@@ -1,0 +1,203 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Move Server</title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<h3>Move Server</h3>
+
+<p>To understand what I want to do with multiplayer you should
+probably understand what we did in <a href="mp.htm">battlezone 2</a>
+first. I would like to try some variations on that model. The
+first piece is to build a solid foundation for <a
+href="lockstep.htm">lockstep</a> games.</p>
+
+<p>The move server collects moves from each player and broadcasts
+them to all the players in the game. It handles lists, creates,
+joins, leaves, moves. The move server should be run on a machine
+with high bandwidth and low latency but the other machines in the
+game should be fine with 28.8k connections.</p>
+
+<p>We will use TCP connections instead of UDP packets to favor
+simplicity and reliablity. It might be worth going to UDP at some
+point, but it wont be worth it until the rest of the multiplayer
+code is working well. TCP will add some latency but it will do
+bandwidth flow control for us and make sure all data arrives and
+arrives in order.</p>
+
+<p>The code is <a href="game2_1s.zip">here</a> in the 'moveserv'
+directory. Here are the <a href="rules4.htm">rules</a> if you
+want to contribute.</p>
+
+<hr>
+
+<p>Situation 1 - listing hosted games</p>
+
+<p>C: list Game.1<br>
+S: 23 'Black Dogs Rule' 3 2301<br>
+S: 33 'Death From Above' 6 4023<br>
+S: done</p>
+
+<p>The dialog starts with the client asking for a list of all
+games of type 'Game.1' that the move server is handling. The
+server responds with a list of games including game id, name,
+player count, and latest complete turn number.</p>
+
+<hr>
+
+<p>Situation 2 - creating a game</p>
+
+<p>C: create Game.1 '<i>[handle removed]</i> Sux'<br>
+S: 41 1<br>
+S: j 1</p>
+
+<p>The client asks to start a game of a given type and supplies a
+name. The server responds with a game id and the clients player
+id. The server then sends the first move which is the initial
+player joining. The player that creates the game will probably
+always get player id 1, and the move server will always have
+player id 0. The move server never submits normal player moves,
+but does submit session control messages very similar to moves.</p>
+
+<hr>
+
+<p>Situation 3: basic sending and recieving of moves</p>
+
+<p>C: m U<br>
+S: m U 1<br>
+S: z 0<br>
+C: m R<br>
+S: m R 1<br>
+S: z 0<br>
+C: m D<br>
+S: m D 1<br>
+S: j 2</p>
+
+<p>The move message starts with an 'm' followed by the actual
+move data. The client might send moves like U for up, R for
+right, D for down etc. The server sends back moves that are made
+along with the id of the player that made the move. Moves are
+sent sequentially per player so move numbers are implicit. The
+format of the move data is not important to the move server so it
+can handle moves from games with different move data formats. The
+server even sends moves back to the player that submitted the
+move. This allows the server to submit null moves in case where
+moves from a player don't arrive in a reasonable amount of time.
+The server will also not care about the number of moves per
+second a particular game is set to use. The 3rd line is the move
+server submitting a null move. The last move in this dialog is
+the move server telling the client that a new player joined with
+player id 2.</p>
+
+<hr>
+
+<p>Situation 4 - joining a game</p>
+
+<p>C: join 41<br>
+S: 4<br>
+S: j 1<br>
+S: m U 1<br>
+S: z 0<br>
+S: m R 1<br>
+S: z 0<br>
+S: m D 1<br>
+S: z 0<br>
+&lt;server sends all the moves that have been made in the
+game&gt;<br>
+S: m U 1<br>
+S: j 4<br>
+C: m R 4<br>
+S: m R 4<br>
+S: m U 1<br>
+S: z 0</p>
+
+<p>The join request contains the id of the session the client
+wishes to join. The server responds with the id of the joining
+player. Then comes a stream of all the moves that have been made
+in the game up to this point. The new player simulates the game
+as fast as it can until it gets to the move for his join. On the
+following turn and for each turn there after the new player will
+submit a move.</p>
+
+<hr>
+
+<p>Situation 5 - leaving a game</p>
+
+<p>C: leave</p>
+
+<p>A player can leave the game by submitting a leave move. The
+leave command will be broadcast normally and the other players
+will remove the leaving player from their game.</p>
+
+<hr>
+
+<h3>The Modules</h3>
+
+<h4>Connection</h4>
+
+<p>A connection is an abstraction built on top of a reliable data
+transport. It allows the sending of requests and the receiving of
+replies. The abstract class is defined in Connection.h and the
+Windows implementation is in WinConnection.cpp. Here is the
+related thread <i>[Organic Games forum]</i>.</p>
+
+<h4>Server</h4>
+
+<p>A server is an object that clients connect to. A service
+provider like the move server accepts client connections through
+a server object. The abstract class is defined in Server.h and
+the Windows implementation is in WinServer.cpp. Here is the
+related thread <i>[Organic Games forum]</i>.</p>
+
+<h4>Game</h4>
+
+<p>A game is a collection of players and the moves that they
+make. Depending on the nature of the moves a game could be almost
+any multi user application: a turn based strategy game, a fast
+paced action game, a chat program, or a groupware editor. Games
+are created in response to player requests. Once a game is
+created other players can join at any time. Once all players have
+left the game, the game is deleted. Here is the related thread <i>[Organic Games forum]</i>.</p>
+
+<h4>Player</h4>
+
+<p>A player is a participant in a game. It recieves moves through
+a connection to the remote player and sends moves made by other
+players. Players request to join a game but do not start
+submitting moves until they have been allowed into the game which
+will not happen until they have recieved enough moves from the
+game to be considered caught up. Here is the related thread <i>[Organic Games forum]</i>.</p>
+
+<h4>Game Controller</h4>
+
+<p>The game controller is a fake player that controls when new
+players can join. Players are created either in response to
+create or join requests but the game controller will not submit
+the join move until the player is believed to have processed
+enough moves to be considered caught up.</p>
+
+<h4>Move</h4>
+
+<p>A move is the data submitted by a player on for a particular
+turn. Each player that is in a game must submit a move on each
+turn. Moves are collected and stored in a move database to
+simplify the distribution of moves to all players in the game.
+Move is declared in Move.h and defined in Move.cpp. The move
+database is declared in MoveDB.h and defined in MoveDB.cpp. Here
+is the related thread <i>[Organic Games forum]</i>.</p>
+
+<h4>Turn</h4>
+
+<p>A turn is a collection of moves made on a particular turn
+number. Games are sliced into turns starting at 0 when the game
+is created and stepped forward sequentially until all players
+have left the game. Here is the related thread <i>[Organic Games forum]</i>.</p>
+
+<p>&nbsp;</p>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Service Server</title>
+</head>
+
+<body bgcolor="#ffffff">
+
+<h3>Service Server</h3>
+
+<p>This server is the key to finding all other servers. There is
+only one copy of this server and this copy can be found at a
+fixed location. If you are another type of server you register
+your service with the service server. If you are a client looking
+for a service you ask the service server where you might find a
+server.</p>
+<P>Below are some example dialogs. In the dialogs C: represents something said 
+by the client, S: is something said by the server.</P>
+
+<h4>Situation 1 - A move server starts up and wants the world to
+know where to find it.</h4>
+
+<pre>C: add MoveServer.1 6869
+S: done
+</pre>
+
+<h4>Situation 2 - A game client wants to find a move server</h4>
+
+<p>C: list MoveServer.1<br>
+S: 192.168.1.10:6869<br>
+S: 192.168.1.20:4490<br>
+S: done</p>
+
+<hr>
+
+<h4>Details</h4>
+
+<p>The server is written in Java. I choose Java because
+performance is not crucial, portability is pretty useful, and I
+want to improve my Java skill.</p>
+
+<p>The main loop waits for a connection then decides whether it
+is a 'list' request or an 'add' request. Control is passed to the
+appropriate handler routine. There is only one type of service
+supported right now, MoveServer.1, but other lists could easily
+be maintained.</p>
+<P>Projects:</P>
+<OL>
+  <LI><A href="ServServClean.htm">Garbage Collection</A></LI></OL>
+</body>
+</html>

@@ -23,9 +23,45 @@ the author's history and skills. It is not a revival.
   addresses) counts as an edit and is listed too.
 - Keep edits minimal: change or remove the specific text, don't rewrite
   around it.
+- **Spelling and typos stay as written** (author's decision). They are
+  part of the period record; don't correct them.
+- **Rewording is allowed where text crosses a line**, e.g. labelling or
+  stereotyping people. Keep the period voice and the author's point (a
+  dated opinion or fan phrasing can stay); change only the offending
+  words, with the author's approval. Log it as "Reworded one phrase —
+  author's edit".
 - **Describe cleanups neutrally** in `CHANGES.md`: never quote the
   removed text (e.g. "Removed one sentence — author's edit"). The original
   stays in the private layer.
+
+## External links
+
+- **Old outside links are disabled** by appending `.invalid` to the host
+  name (`http://www.flipcode.com.invalid/`). `.invalid` is reserved and
+  never resolves, so a click can't reach whoever owns the domain now; the
+  original address stays readable. Link text is unchanged.
+- Applies to every `http`, `https` and `ftp` link from the original
+  pages. Not to `mailto:` or `news:` links.
+- **Exception:** links deliberately added or kept after checking where
+  they lead today (currently the COMPUTE! review and Wikipedia in
+  `game1.htm`). Record each exception in `CHANGES.md`.
+
+## TBD markers
+
+Open questions about a page (publishability, IP, cleanups) are marked in
+the page itself until the author decides:
+
+- **Content still on the page:** an HTML comment just before it,
+  `<!-- TBD: <what to decide> -->`. It doesn't change how the page looks.
+- **Content withheld:** the same comment plus a visible placeholder in
+  italics, e.g. `<p><i>[Screenshot withheld pending review]</i></p>`, so
+  readers aren't left with text pointing at nothing.
+- Markers are neutral and short: say what must be decided, never quote
+  withheld text or private details. Each withheld item is also listed in
+  `CHANGES.md`.
+- Find them all with `grep -rn 'TBD:' site/`. **Before publishing, every
+  marker is resolved** — content restored, removed, or the placeholder
+  kept deliberately (then drop the `TBD:` comment).
 
 ## Public and private
 
@@ -44,8 +80,47 @@ exists. Never force-add anything from it.
   the public domain under the site's rules; their written post mortems,
   profiles and email addresses were not. Redact email addresses; keep
   others' writing out unless the author decides otherwise.
-- **Note each page's source** (Wayback capture URL and date, or the
-  author's own file).
+- **Others' messages and recommendations are kept, anonymized**
+  (author's decision). Book lists, quoted emails and newsgroup posts
+  stay; their senders are shown by first name only, and emails,
+  handles, personal web addresses, employers and newsgroup headers are
+  removed. Not covered: post mortems, which are left out site-wide
+  with an end-of-page note, and text copied wholesale from published
+  documents (copyright), which is removed with a note.
+- **People are treated by how public they chose to be** (author's
+  decision): contributors most strictly; correspondents (people who
+  wrote to the author or to a newsgroup) by first name only; people who
+  published public pages — fan sites, tools, libraries, academic pages —
+  keep their site names and addresses (with `.invalid`). A real name
+  inside an address is replaced with `user-removed`; handles and IDs
+  in addresses of public pages may stay. Exempt: well-known public
+  resources published under their authors' names (Allegro, MinGW,
+  Amit's page, academic paper lists). Never leave an address next to an anonymized
+  person that would identify them (e.g. their mail domain).
+- **Contributors by first name only.** Keep first names; remove surnames.
+  Each removal is an edit listed in `CHANGES.md`. The aim is that nothing
+  in the archive leads back to a contributor: they did not sign up for
+  this revival. Only the author is identifiable.
+- **Handles are redacted.** Online handles and nicknames of anyone but the
+  author can lead back to the person. A contributor's handle becomes their
+  first name in brackets (`[Chris]`); any other handle becomes
+  `<i>[handle removed]</i>`. The author's own handle may stay.
+- **Contributor pages are placeholders**: the first name and
+  "[Contributor details removed unless the contributor authorizes their
+  publication]". Restore a page only with that contributor's
+  permission.
+- **Privacy, not erasure.** Anonymizing protects people's privacy; it
+  is not meant to erase their work or credit. When a person asks to be
+  named, or for their pages or a working link to be restored, the author
+  is happy to do it: restore what they ask for (a working link counts
+  as an exception under External links), log it in `CHANGES.md` as
+  "restored at the request of the person concerned", and keep their
+  request in the private layer. The README states this publicly.
+- **Sources without trails.** The public `SOURCES.md` gives each file's
+  archive date, whether it was edited, and its hash — no per-page original
+  URLs or Wayback links, so tracing back to the original files takes
+  work. The README's mention of the old site addresses is the only link
+  back. Full provenance lives in the private layer.
 - **Dates come from evidence, not git.** Commits use today's date; history
   is shown by Wayback capture dates and original file dates.
 

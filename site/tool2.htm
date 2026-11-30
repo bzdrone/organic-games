@@ -1,0 +1,154 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Tool 2</title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<h4>Tool 2</h4>
+
+<p>This is a 3d model viewer for generating 2d sprite sheets. It
+allows the user to setup camera shots of a 3D model and export
+these shots into sprite sheets for use within game1. The sprite
+sheets generated should be RGBA and will need to be palettized by
+Tool 1. This tool might be the beginings of the 3d version of the
+game we are going to make. The tool has a similar layout to game
+1 but the modules are implemented differently because this is a
+3D app. Image is now 32 bit instead of 8. Video is now an
+interface for setting up the OpenGL context. Camera sets up a 3D
+transformation from world to screen space instead of a 2D
+transformation. Object contains a transformation matrix and a
+pointer to a Mesh instead of a position/orientation and a Sprite
+index. In world space (1, 0, 0) should point east, (0, 1, 0)
+should point up, and (0, 0, 1) should point north.</p>
+
+<p>The tool will have 3 modes that determine how the controls are
+interpreted. In camera mode the controls effect the position of
+the camera. In target mode the controls effect the orientation of
+the target. In crop mode the controls effect the extents of the
+cropping tool. In command mode you should be able to create,
+edit, and delete snapshots. Use the select button to toggle
+between the modes. Use the start button to exit the tool.</p>
+
+<p>Initial settings for the tool will be read from options files.</p>
+
+<hr>
+
+<p>Example options file</p>
+
+<pre>[global]
+model = &quot;ship1&quot;
+pictureCount = 1
+
+# picture 1
+[sprite1]
+name = &quot;ship1_45_45&quot;
+
+[camera1]
+dist = 20
+pitch = -45
+yaw = -45
+
+[target1]
+xrot = 10
+yrot = 5
+zrot = 0</pre>
+
+<pre>[crop1]
+x0 = 50
+y0 = 100
+x1 = 75
+y1 = 130
+</pre>
+
+<hr>
+
+<h3>Overview</h3>
+
+<h4>Vector/Matrix</h4>
+
+<p>Dot,Cross,Norm/Rotate, Translate, Transform</p>
+
+<h4>Video</h4>
+
+<p>BeginFrame, EndFrame, SetCameraMatrix</p>
+
+<h4>User</h4>
+
+<p>This is an object that the user can drive around.</p>
+
+<h4>Target</h4>
+
+<p>This is the object that we take snapshots of. In target mode
+the controls will be interpreted to adjust the orientation of the
+target.</p>
+
+<h4>Camera/FirstPersonCamera</h4>
+
+<p>Camera is a base class for dynamically setting camera
+information. FirstPersonCamera sets the camera position based on
+the position/orientation of the user object and the target
+object. There are no other camera classes derived from Camera in
+this project but other projects may have cameras like
+TopViewCamera, and SholderViewCamera</p>
+
+<h4>Mesh</h4>
+
+<p>This is a representation of a 3D object. It can be loaded from
+a file and renderered.</p>
+
+<h4>ImageFile</h4>
+
+<p>This is a RGBA (32 bit) file for storing textures. It needs a
+Read method for loading an Image and a Write method for storing</p>
+
+<h4>Cropper</h4>
+
+<p>This stores the 2D extents of the cropping tool. When in crop
+mode this object changes extents based on the control settings.</p>
+
+<h4>Menu</h4>
+
+<p>In command mode this object provides a menu of available
+commands. It maintains the menu state and carries out the current
+command when the user presses the fire button.</p>
+
+<h4>Options</h4>
+
+<p>In addition to reading in options and getting values as in
+game 1 this options implementation needs to be able to store
+values back out to a file.</p>
+
+<hr>
+
+<h3>Details</h3>
+
+<p>The actual projects are on hold until we really need the tool.
+We are currently focusing on making slight improvements to game
+one and setting up the multiplayer code for game 2. Here is the <a
+href="tool2_2s.zip">code</a> to start from and here are the
+current <a href="rules4.htm">rules</a>. Make sure you email me
+before you start a project so that I can close the project to
+others and make sure we agree on the scope before you do too
+much.</p>
+
+<h4>WinVideo</h4>
+
+<p>status - on hold</p>
+
+<p>Make sure that Init, BeginFrame, and EndFrame provide enough
+context to OpenGL to allow triangles, lines, polys, etc to be
+rendered during World::Draw.</p>
+
+<h4>Target/Mesh</h4>
+
+<p>status - on hold</p>
+
+<p>Load A Mesh. Store a pointer in Target. On Render Target call
+Mesh Render. Respond to input directions by rotating the target.</p>
+</body>
+</html>

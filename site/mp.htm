@@ -1,0 +1,169 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Multiplayer</title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<h3>Battlezone 2 Multiplayer Technology</h3>
+
+<h4>Introduction</h4>
+
+<p>The challenge of developing a multi-player game to be played
+over the Internet is to present a common state to all players. By
+state I mean all of the information that is needed to play the
+game effectively, mainly the position, orientation, and velocity
+of every object in the world: hovercraft, tanks, missiles, mines,
+bridges, scrap, etc. The Internet severely limits the amount of
+state information that can be sent from player to player (low
+bandwidth), and adds significant delay to the transmission of
+state (high latency). In Battlezone 1 we hit the upper limit on
+bandwidth which would often result in the complete state not
+being able to sent to all players, thus missing key information
+like bullet creation and damage allocation. In Battlezone 2 we
+went with an architecture that would avoid the bandwidth problem
+and be flexible enough to handle the latency problem, and in the
+process it would also cut down on a player's ability to cheat. </p>
+
+<h3>Lockstep</h3>
+
+<p>Lockstep is a common way for multi-player games to maintain a
+consistent state for all players. The idea is that if each player
+starts out with the same state information and each player
+modifies that state information in the same way at each turn then
+they will continue to maintain a consistent state through out the
+duration of a game. Instead of each player having to inform the
+other players of his new position and direction on each turn, he
+only has to send which move he decided on for that turn. The
+other players will then be able to figure out his new position
+and direction on their own. This keeps the bandwidth needs very
+reasonable. This technique makes some intuitive sense in turn
+based games like chess, where each player would maintain their
+own copy of the board. The local player would make his own move
+on his local board and then make the remote player's move to the
+local board once the remote move was received.&nbsp; The
+surprising thing is that this technique can also be used in
+real-time simulation and action games by dividing time into very
+short turns. If you choose a fixed time step like 10 frames per
+second, then each time step can be treated like a turn and the
+world can be updated just like a chess board by knowing what move
+was made by each player for that time step. In the case of an
+action game, a move corresponds to the joystick settings at a
+particular moment. I got this change in perspective while reading
+about the Quake architecture which has the server running at 10
+frames per second. Seeing that an action game could use a fixed
+time step was the revelation that allowed me to see that the
+lockstep method, used in games like Dark Reign and other RTS
+games, could be used for any style of game. </p>
+
+<h3>MultiWorld</h3>
+
+<p>The difficulty in using lockstep as a state maintaining
+technique is that it must wait for the remote moves for a turn
+before it can simulate that turn. With the high latency of Internet
+transmission remote moves might arrive 500 milliseconds or more
+after they are recorded. It might be OK for a turn based strategy
+game to wait for the other player's moves, but in an action or
+sim game time must progress according to a real time clock. The
+general solution to this problem is to display a predicted world
+and record local moves in real time, but let the lockstep state
+progress only as the needed moves arrive. </p>
+
+<p>The specific solution to world prediction used on Battlezone 2
+was to maintain multiple copies of the world state. One world
+contains the lockstep version of the state. Another copy of the
+world, called the visual world, would progress in real time. All
+worlds get simulated using the same exact code for physics, AI,
+UI, rendering, etc.&nbsp; The only difference is in which set of
+global variables is active.&nbsp; By switching out global
+variables the state of each world can be maintained
+independently.&nbsp; If the state of the lockstep world were to
+lag far behind the visual world, it would not matter to the
+visual world because they are completely independent. </p>
+
+<p>Using the multiworld technique the complete state of the world
+would be predicted perfectly accurately if all moves were
+predicted correctly. In practice moves are not predicted
+correctly but it comes pretty close for good portion of the game
+state.&nbsp; It will predict the local users location perfectly
+unless he gets rammed by another player, it will predict AI units
+location correctly unless they've been given new commands that
+you are not yet aware of, and it will predict remote player's
+locations correctly unless they have changed their joystick
+controls.&nbsp; The first two are relatively rare conditions and
+the 3rd condition is impossible to predict correctly but the
+jerks of movement caused by differences can be smoothed out
+filtering the position and orientation. </p>
+
+<p>Because a remote players moves cannot be guessed correctly,
+the visual world will diverge from what actually happens in the
+lockstep world. To combat the divergence the visual world will be
+cleared out and recreated on a regular basis.&nbsp; Because this
+recreation process is expensive it is carried out in small steps
+over time.&nbsp; A copy of the world in the vicinity of the
+camera is saved out, then this state is restored into a world
+called the build world, then the build world is simulated forward
+several turns per frame until it catches up with the visual
+world.&nbsp; The build world then becomes the visual world and
+the old visual world get cleared out. &nbsp; </p>
+
+<h3>Problems</h3>
+
+<p>There are many problems with this approach as we know and are
+told by people playing the game.&nbsp; Here
+are a few that we know of: </p>
+
+<p>Late join means the complete state needs to be sent to the new
+player.&nbsp; Over a modem this can take quite a long time. </p>
+
+<p>Recreating the world is very expensive.&nbsp; This can
+probably be streamlined if the game engine is designed with this
+in mind. </p>
+
+<p>The CPU needs for each frame are erratic making a smooth
+experience difficult to provide.&nbsp; The work load needs to be
+divided into smaller faster pieces so that it can be spread
+across frames without impacting any one frame too much. </p>
+
+<p>Minor miss predictions can be very important and may not be
+shown until too late.&nbsp; Techniques for merging state from the
+lockstep world to the visual world more often should be
+investigated. A game can also be designed so that miss
+predictions are not noticed as much. Fuzzy effects like spray
+weapons and area of effect weapons are much less likely to be
+perceived as having a &quot;wrong&quot; outcome.</p>
+
+<p>10 fps is not much for an action game. This can probably be
+increased or made a variable that is set by the hosting
+machine.&nbsp; Higher simulation rate would probably prevent
+lower end machines from participating.&nbsp; The bandwidth needs
+would also go up with a higher rate but the data would probably
+compress well because there would be less change per frame. </p>
+
+<p>Sync problems are difficult and time consuming to debug.&nbsp;
+I don't know what to do about this, but it can probably be
+mitigated by making the sync bug tracking process easier so that
+more people can participate in the tracking process.</p>
+
+<p>If another machine's idea of real time is far behind, it will
+be submitting moves much later that other machines thus appearing
+to be lagged. A better mechanism for syncing up the real times
+between machines should be used.</p>
+
+<p>The problems need to be worked on but I think with a few
+tweaks this technique will really shine. First Person Shooters
+(FPS) and Real&nbsp;Time Strategy (RTS)&nbsp;games are doing fine
+with their current techniques but for those wanting to do more
+the Battlezone 2 technology is very promising. </p>
+
+<h3>Pitch</h3>
+
+<p>If you have some coding skills and want to help me test out
+some of these ideas on a simple game come check out my free time <a
+href="gameco.htm">project</a>.</p>
+</body>
+</html>

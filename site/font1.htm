@@ -1,0 +1,43 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Font</title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<h3>Font</h3>
+
+<p>A font is an Image which defines sprites for characters. It
+can be loaded onto the video device to draw character strings to
+the screen. See Font.h and WinFont.cpp for details. The following
+test function should write the string &quot;hello&quot; in 18 pt
+Courier.</p>
+
+<pre>void test(void)
+{
+	Font *font = Font::Alloc(&quot;courier&quot;, 18);
+	font-&gt;Load(video);
+	char *s = &quot;hello&quot;;
+	int x = 10;
+	int y = 10;
+	while (*s)
+	{
+		int sId = Font::GetSprite(*s);
+		video-&gt;Draw(sId, x, y);
+		++s;
+	}
+}
+</pre>
+
+<p><a href="chuck1.htm">Chuck</a> has finished this
+project. He started with this <a href="game1_5s.zip">code</a> and
+here is the finished <a href="game1_5f.zip">code</a>. This
+project was done in about 5 hrs.</p>
+
+<p><i>[Post mortems are not included in this archive.]</i></p>
+</body>
+</html>

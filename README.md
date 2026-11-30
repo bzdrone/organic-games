@@ -21,4 +21,20 @@ the author would rather not republish, and removing personal details
 such as other people's email addresses. Every edit is listed in
 [CHANGES.md](CHANGES.md).
 
+Links to outside sites are disabled: `.invalid` is added to each host
+name, because the old sites are gone and their domains may now belong to
+others. The original addresses are kept for reference, except where they
+contained a person's name.
+
+## Privacy, not erasure
+
+Other people's names, handles, email addresses and personal web
+addresses are shortened or removed to protect their privacy: the people
+who took part, wrote in or ran linked sites did not sign up for this
+archive. This is not meant to erase anyone's work or credit. If you
+contributed to the project, wrote something quoted here, or ran a site
+linked from these pages, and would like your name, your own pages or a
+working link restored, contact the maintainer through this repository
+(for example by opening an issue) and it will be added back.
+
 AI tools help with this project; see [AI-ASSISTANCE.md](AI-ASSISTANCE.md).
