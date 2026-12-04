@@ -1,0 +1,28 @@
+CXXFLAGS = -g -Wall
+
+EXE = moveserv
+OBJS = \
+	main.o \
+	Game.o \
+	Player.o \
+	MoveServer.o \
+	GameController.o \
+	Record.o \
+	Options.o \
+	Sync.o \
+	Log.o \
+	UnixError.o \
+	UnixConnection.o \
+	UnixServer.o \
+	UnixFileSet.o \
+	MoveDB.o
+
+SRC = $(patsubst %.o,%.cpp,$(OBJS))
+
+$(EXE): $(OBJS)
+	g++ -g -o $(EXE) $(OBJS)
+
+depends:
+	gcc -M $(SRC) > UnixDepends
+
+include UnixDepends

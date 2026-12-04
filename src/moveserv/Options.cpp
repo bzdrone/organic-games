@@ -92,7 +92,7 @@ static void DefineInteger(char *file, char *section, char *name, int value)
 void Options::Load(char *file)
 {
 	char fullName[512];
-	sprintf(fullName, "data\\%s.ini", file);
+	sprintf(fullName, "data" DIR_SEP "%s.ini", file);
 	FILE *f = fopen(fullName, "rb");
 	if (f == NULL)
 		return;

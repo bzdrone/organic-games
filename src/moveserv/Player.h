@@ -4,29 +4,39 @@
 #include "PlayerBase.h"
 
 class Connection;
-class MoveDB;
+class sv_MoveDB;
+class FileSet;
 
 const int MAX_PLAYERS = 32;
 
-class Player : public PlayerBase {
+enum PlayerState {
+	PS_JOINING,		// waiting to join
+	PS_ENTERING,	// waiting to enter the game
+	PS_PLAYING,		// playing the game
+	PS_LEFT			// left the game
+};
+
+class sv_Player : public PlayerBase {
 public:
-	Player(Connection *c, char *pName);
-	~Player();
+	sv_Player(Connection *c, char *pName);
+	~sv_Player();
+
+	// add files that we need to wait for to the file set
+	void Add(FileSet *fs);
 
 	// send and receive latest data
 	void Update(void);
 
-	// start submitting moves on given turn
-	void Join(int start);
+	// start receiving turns on the given turn
+	void JoinGame(int start);
+
+	// start submitting moves the given turn
+	void EnterGame(int start);
 
 	Connection *conn;
-	MoveDB *moveDB;
+	sv_MoveDB *moveDB;
 
-	// has this player joined yet
-	bool joined;
-
-	// have we left the game yet
-	bool left;
+	PlayerState state;
 
 	// what turn to send next
 	int sendTurn;
@@ -41,7 +51,7 @@ public:
 	char name[64];
 };
 
-class PlayerList : public list<Player *> {
+class PlayerList : public list<sv_Player *> {
 public:
 	int GetSize(void)
 	{

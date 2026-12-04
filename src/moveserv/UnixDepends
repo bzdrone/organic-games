@@ -1,0 +1,495 @@
+main.o: main.cpp Common.h /usr/include/stdio.h /usr/include/features.h \
+ /usr/include/sys/cdefs.h /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h \
+ MoveServer.h Options.h Record.h Sync.h /usr/include/bits/signum.h \
+ /usr/include/bits/siginfo.h /usr/include/bits/sigaction.h \
+ /usr/include/bits/sigcontext.h /usr/include/asm/sigcontext.h \
+ /usr/include/bits/sigstack.h
+Game.o: Game.cpp Common.h /usr/include/stdio.h /usr/include/features.h \
+ /usr/include/sys/cdefs.h /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h Game.h \
+ Player.h PlayerBase.h MoveDB.h Turn.h Move.h
+Player.o: Player.cpp Common.h /usr/include/stdio.h \
+ /usr/include/features.h /usr/include/sys/cdefs.h \
+ /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h Player.h \
+ PlayerBase.h Connection.h MoveDB.h Turn.h Move.h Sync.h Log.h
+MoveServer.o: MoveServer.cpp Common.h /usr/include/stdio.h \
+ /usr/include/features.h /usr/include/sys/cdefs.h \
+ /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h \
+ MoveServer.h Server.h Connection.h Game.h Player.h PlayerBase.h \
+ Options.h MoveDB.h Turn.h Move.h Record.h Sync.h Log.h FileSet.h
+GameController.o: GameController.cpp Common.h /usr/include/stdio.h \
+ /usr/include/features.h /usr/include/sys/cdefs.h \
+ /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h \
+ GameController.h PlayerBase.h Move.h Player.h Game.h Log.h
+Record.o: Record.cpp Common.h /usr/include/stdio.h \
+ /usr/include/features.h /usr/include/sys/cdefs.h \
+ /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h Record.h \
+ Options.h Error.h
+Options.o: Options.cpp Common.h /usr/include/stdio.h \
+ /usr/include/features.h /usr/include/sys/cdefs.h \
+ /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h Options.h
+Sync.o: Sync.cpp Common.h /usr/include/stdio.h /usr/include/features.h \
+ /usr/include/sys/cdefs.h /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h Sync.h \
+ Options.h Error.h
+Log.o: Log.cpp Common.h /usr/include/stdio.h /usr/include/features.h \
+ /usr/include/sys/cdefs.h /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h Log.h
+UnixError.o: UnixError.cpp Common.h /usr/include/stdio.h \
+ /usr/include/features.h /usr/include/sys/cdefs.h \
+ /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h Error.h \
+ /usr/include/ctype.h
+UnixConnection.o: UnixConnection.cpp Common.h /usr/include/stdio.h \
+ /usr/include/features.h /usr/include/sys/cdefs.h \
+ /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h \
+ Connection.h Log.h Record.h /usr/include/sys/socket.h \
+ /usr/include/bits/socket.h /usr/include/bits/sockaddr.h \
+ /usr/include/asm/socket.h /usr/include/asm/sockios.h \
+ /usr/include/netinet/in.h /usr/include/stdint.h \
+ /usr/include/bits/wordsize.h /usr/include/bits/in.h \
+ /usr/include/bits/byteswap.h /usr/include/arpa/inet.h \
+ /usr/include/netdb.h /usr/include/rpc/netdb.h /usr/include/sys/stat.h \
+ /usr/include/bits/stat.h /usr/include/fcntl.h \
+ /usr/include/bits/fcntl.h /usr/include/unistd.h \
+ /usr/include/bits/posix_opt.h /usr/include/bits/confname.h \
+ /usr/include/getopt.h /usr/include/errno.h /usr/include/bits/errno.h \
+ /usr/include/linux/errno.h /usr/include/asm/errno.h \
+ /usr/include/sys/ioctl.h /usr/include/bits/ioctls.h \
+ /usr/include/asm/ioctls.h /usr/include/asm/ioctl.h \
+ /usr/include/bits/ioctl-types.h /usr/include/sys/ttydefaults.h
+UnixServer.o: UnixServer.cpp Common.h /usr/include/stdio.h \
+ /usr/include/features.h /usr/include/sys/cdefs.h \
+ /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h Server.h \
+ Connection.h Record.h /usr/include/sys/socket.h \
+ /usr/include/bits/socket.h /usr/include/bits/sockaddr.h \
+ /usr/include/asm/socket.h /usr/include/asm/sockios.h \
+ /usr/include/netinet/in.h /usr/include/stdint.h \
+ /usr/include/bits/wordsize.h /usr/include/bits/in.h \
+ /usr/include/bits/byteswap.h /usr/include/arpa/inet.h \
+ /usr/include/netdb.h /usr/include/rpc/netdb.h /usr/include/sys/stat.h \
+ /usr/include/bits/stat.h /usr/include/fcntl.h \
+ /usr/include/bits/fcntl.h /usr/include/unistd.h \
+ /usr/include/bits/posix_opt.h /usr/include/bits/confname.h \
+ /usr/include/getopt.h /usr/include/errno.h /usr/include/bits/errno.h \
+ /usr/include/linux/errno.h /usr/include/asm/errno.h \
+ /usr/include/sys/ioctl.h /usr/include/bits/ioctls.h \
+ /usr/include/asm/ioctls.h /usr/include/asm/ioctl.h \
+ /usr/include/bits/ioctl-types.h /usr/include/sys/ttydefaults.h \
+ /usr/include/sys/time.h
+MoveDB.o: MoveDB.cpp Common.h /usr/include/stdio.h \
+ /usr/include/features.h /usr/include/sys/cdefs.h \
+ /usr/include/gnu/stubs.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stddef.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/stdarg.h \
+ /usr/include/bits/types.h /usr/include/libio.h \
+ /usr/include/_G_config.h /usr/include/bits/stdio_lim.h \
+ /usr/include/string.h /usr/include/stdlib.h /usr/include/sys/types.h \
+ /usr/include/time.h /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/sys/select.h /usr/include/bits/select.h \
+ /usr/include/bits/sigset.h /usr/include/sys/sysmacros.h \
+ /usr/include/alloca.h /usr/include/g++-2/vector \
+ /usr/include/g++-2/stl_algobase.h /usr/include/g++-2/stl_config.h \
+ /usr/include/g++-2/stl_relops.h /usr/include/g++-2/stl_pair.h \
+ /usr/include/g++-2/type_traits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/limits.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new.h \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/new \
+ /usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include/exception \
+ /usr/include/g++-2/iostream.h /usr/include/g++-2/streambuf.h \
+ /usr/include/g++-2/stl_iterator.h /usr/include/g++-2/stl_alloc.h \
+ /usr/include/assert.h /usr/include/pthread.h /usr/include/sched.h \
+ /usr/include/bits/sched.h /usr/include/bits/time.h \
+ /usr/include/signal.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/sigthread.h /usr/include/g++-2/stl_construct.h \
+ /usr/include/g++-2/stl_uninitialized.h \
+ /usr/include/g++-2/stl_vector.h /usr/include/g++-2/stl_bvector.h \
+ /usr/include/g++-2/list /usr/include/g++-2/stl_list.h \
+ /usr/include/g++-2/deque /usr/include/g++-2/stl_deque.h \
+ /usr/include/g++-2/algorithm /usr/include/g++-2/stl_tempbuf.h \
+ /usr/include/g++-2/stl_algo.h /usr/include/g++-2/stl_heap.h MoveDB.h \
+ Turn.h Player.h PlayerBase.h Move.h GameController.h Game.h

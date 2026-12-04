@@ -7,6 +7,12 @@
 #ifdef _MSC_VER
 #pragma warning(disable: 4786)
 #endif
+#define DIR_SEP "\\"
+#else
+extern "C" {
+int stricmp(char *a, char *b);
+}
+#define DIR_SEP "/"
 #endif
 
 #include <stdio.h>
@@ -15,6 +21,7 @@
 
 #include <vector>
 #include <list>
+#include <deque>
 #include <algorithm>
 using namespace std;
 

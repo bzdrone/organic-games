@@ -5,10 +5,10 @@
 #include "Move.h"
 
 // a structure containing the moves of a turn for each player in the game
-class Turn {
+class sv_Turn {
 public:
 	int playerCount;
-	Move *moves[MAX_PLAYERS];
+	sv_Move *moves[MAX_PLAYERS];
 };
 
 #endif

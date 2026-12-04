@@ -1,51 +1,50 @@
+#include "Common.h"
+
 // public domain code written by Drone <uubp@earthlink.net>
 
-#include "Common.h"
 #include "GameController.h"
 #include "Move.h"
 #include "Player.h"
 #include "Game.h"
 #include "Log.h"
 
-GameController::GameController(Game *g)
+GameController::GameController(sv_Game *g)
 {
 	game = g;
 	id = 0;
 }
 
-Move *GameController::GetMove(int turnNumber)
+sv_Move *GameController::GetMove(int turnNumber)
 {
-	Move *move = new Move();
+	sv_Move *move = new sv_Move();
 	move->player = this;
 	move->turnNumber = turnNumber;
 	PlayerList &list = *(game->playerList);
 	PlayerList::iterator i;
 	for (i = list.begin(); i != list.end(); ++i)
 	{
-		Player *player = *i;
-		if (!player->joined)
+		sv_Player *player = *i;
+		char data[64];
+		if (player->state == PS_JOINING)
 		{
-			int behind = turnNumber - player->storeTurn;
-			if (behind < 10)
-			{
-				// submit join move
-				player->Join(turnNumber + 1);
-				char data[64];
-				sprintf(data, "j %d '%s'", player->id, player->name);
-				move->data = strdup(data);
-				return move;
-			}
-			else
-			{
-				console.Print("!joined player is %d turns behind\n", behind);
-			}
+			player->JoinGame(turnNumber);
+			sprintf(data, "j %d '%s'", player->id, player->name);
+			move->data = strdup(data);
+			return move;
+		}
+		if (player->state == PS_ENTERING)
+		{
+			player->EnterGame(turnNumber + 1);
+			sprintf(data, "e %d '%s'", player->id, player->name);
+			move->data = strdup(data);
+			return move;
 		}
 	}
 	move->data = strdup("z");
 	return move;
 }
 
-Move::~Move()
+sv_Move::~sv_Move()
 {
 	free(data);
 }

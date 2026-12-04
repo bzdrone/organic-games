@@ -3,17 +3,21 @@
 
 // this code is public domain - Drone <uubp@earthlink.net>
 
-class Player;
+class sv_Player;
 class PlayerList;
-class MoveDB;
+class sv_MoveDB;
+class FileSet;
 
-class Game {
+class sv_Game {
 public:
-	Game(char *type, char *name);
-	~Game();
+	sv_Game(char *type, char *name);
+	~sv_Game();
 
 	// add a player to this game
-	void Add(Player *player);
+	void Add(sv_Player *player);
+
+	// add files that we need to wait for to the file set
+	void Add(FileSet *fs);
 
 	// keep the game going
 	void Update(void);
@@ -34,7 +38,7 @@ public:
 	PlayerList *playerList;
 
 	// storage for the moves of this game
-	MoveDB *moveDB;
+	sv_MoveDB *moveDB;
 
 	// what id to give the next player
 	int playerId;

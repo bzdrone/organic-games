@@ -7,6 +7,8 @@
 extern HINSTANCE mainInst;
 extern HWND mainWnd;
 
+HWND mainWnd = NULL;
+
 void Error::Fatal(char *msg, ...)
 {
 	MessageBox(mainWnd, msg, "Fatal Error", MB_OK);

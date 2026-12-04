@@ -23,7 +23,7 @@ CFG=moveserv - Win32 Debug
 
 # Begin Project
 # PROP AllowPerConfigDependencies 0
-# PROP Scc_ProjName ""$/game2/moveserv", VRCAAAAA"
+# PROP Scc_ProjName ""$/game1/moveserv", GFAAAAAA"
 # PROP Scc_LocalPath "."
 CPP=cl.exe
 RSC=rc.exe
@@ -66,7 +66,7 @@ LINK32=link.exe
 # PROP Ignore_Export_Lib 0
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_CONSOLE" /D "_MBCS" /YX /FD /GZ /c
-# ADD CPP /nologo /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_CONSOLE" /D "_MBCS" /YX /FD /GZ /c
+# ADD CPP /nologo /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_CONSOLE" /D "_MBCS" /FR /YX /FD /GZ /c
 # ADD BASE RSC /l 0x409 /d "_DEBUG"
 # ADD RSC /l 0x409 /d "_DEBUG"
 BSC32=bscmake.exe
@@ -87,62 +87,6 @@ LINK32=link.exe
 # PROP Default_Filter "cpp;c;cxx;rc;def;r;odl;idl;hpj;bat"
 # Begin Source File
 
-SOURCE=.\Game.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\GameController.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\Log.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\main.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\MoveDB.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\MoveServer.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\Options.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\Player.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\Record.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\Sync.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\WinConnection.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\WinError.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\WinServer.cpp
-# End Source File
-# End Group
-# Begin Group "Header Files"
-
-# PROP Default_Filter "h;hpp;hxx;hm;inl"
-# Begin Source File
-
 SOURCE=.\Common.h
 # End Source File
 # Begin Source File
@@ -155,7 +99,19 @@ SOURCE=.\Error.h
 # End Source File
 # Begin Source File
 
+SOURCE=.\FileSet.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\Game.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\Game.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\GameController.cpp
 # End Source File
 # Begin Source File
 
@@ -163,7 +119,15 @@ SOURCE=.\GameController.h
 # End Source File
 # Begin Source File
 
+SOURCE=.\Log.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\Log.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\main.cpp
 # End Source File
 # Begin Source File
 
@@ -171,7 +135,15 @@ SOURCE=.\Move.h
 # End Source File
 # Begin Source File
 
+SOURCE=.\MoveDB.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\MoveDB.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\MoveServer.cpp
 # End Source File
 # Begin Source File
 
@@ -179,7 +151,15 @@ SOURCE=.\MoveServer.h
 # End Source File
 # Begin Source File
 
+SOURCE=.\Options.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\Options.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\Player.cpp
 # End Source File
 # Begin Source File
 
@@ -191,11 +171,19 @@ SOURCE=.\PlayerBase.h
 # End Source File
 # Begin Source File
 
+SOURCE=.\Record.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\Record.h
 # End Source File
 # Begin Source File
 
 SOURCE=.\Server.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\Sync.cpp
 # End Source File
 # Begin Source File
 
@@ -205,10 +193,22 @@ SOURCE=.\Sync.h
 
 SOURCE=.\Turn.h
 # End Source File
-# End Group
-# Begin Group "Resource Files"
+# Begin Source File
 
-# PROP Default_Filter "ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe"
+SOURCE=.\WinConnection.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\WinError.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\WinFileSet.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\WinServer.cpp
+# End Source File
 # End Group
 # Begin Group "Options"
 
@@ -216,6 +216,30 @@ SOURCE=.\Turn.h
 # Begin Source File
 
 SOURCE=.\data\options.ini
+# End Source File
+# End Group
+# Begin Group "Unix"
+
+# PROP Default_Filter ""
+# Begin Source File
+
+SOURCE=.\UnixConnection.cpp
+# PROP Exclude_From_Build 1
+# End Source File
+# Begin Source File
+
+SOURCE=.\UnixError.cpp
+# PROP Exclude_From_Build 1
+# End Source File
+# Begin Source File
+
+SOURCE=.\UnixMakefile
+# PROP Exclude_From_Build 1
+# End Source File
+# Begin Source File
+
+SOURCE=.\UnixServer.cpp
+# PROP Exclude_From_Build 1
 # End Source File
 # End Group
 # End Target

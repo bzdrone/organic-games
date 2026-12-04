@@ -7,6 +7,9 @@ gcc:
 bcc:
 	make -fbcc.mak
 
+unix:
+	make -f UnixMakefile
+
 clean:
 	$(RM) *.o
 	$(RM) *.obj

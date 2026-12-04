@@ -4,17 +4,21 @@
 class Server;
 class Connection;
 class GameList;
+class FileSet;
+class ClientList;
 
 class MoveServer {
 public:
 	MoveServer(void);
+	~MoveServer();
 
-	void Start(void);
-	void Finish(void);
+	void Init(void);
 
 	Server *server;
 
-protected:
+	// add files we need data from to the file set
+	void Add(FileSet *fs);
+
 	// keep the games going
 	void Update(void);
 
@@ -28,8 +32,9 @@ protected:
 	void DoJoin(Connection *conn, char *line);
 
 	GameList *gameList;
+	ClientList *clientList;
 
-	bool finished;
+	void Test(void);
 };
 
 #endif

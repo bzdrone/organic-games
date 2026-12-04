@@ -1,37 +1,36 @@
+#include "Common.h"
+
 // public domain code written by Drone <uubp@earthlink.net>
 
-#include "Common.h"
 #include "Server.h"
 #include "Connection.h"
 #include "Record.h"
+#include "FileSet.h"
 
 extern void StartSockets(void);
 
 class WinServer : public Server {
 public:
-	WinServer(int port);
+	WinServer(char *home, int port);
 	virtual char *GetAddress(void);
 	virtual Connection *AcceptClient(bool block);
+	virtual void Add(FileSet *fs);
 	SOCKET sock;
 	sockaddr_in addr;
 };
 
-Server *Server::Build(int port)
+Server *Server::Build(char *home, int port)
 {
-	return new WinServer(port);
+	return new WinServer(home, port);
 }
 
-Server::~Server()
-{
-}
-
-WinServer::WinServer(int port)
+WinServer::WinServer(char *home, int port)
 {
 	StartSockets();
 	if (Record::mode == REC_READ)
 	{
-		Record::Read(&sock, sizeof(sock));
-		Record::Read(&addr, sizeof(addr));
+		Record::RW(sock);
+		Record::RW(addr);
 		return;
 	}
 	sock = socket(AF_INET, SOCK_STREAM, 0);
@@ -41,15 +40,18 @@ WinServer::WinServer(int port)
 		addr.sin_port = 0;
 	else
 		addr.sin_port = htons(port);
-	addr.sin_addr.S_un.S_addr = INADDR_ANY;
-	bind(sock, (sockaddr *)&addr, sizeof(addr));
+	if (home == NULL)
+		addr.sin_addr.S_un.S_addr = INADDR_ANY;
+	else
+		addr.sin_addr.S_un.S_addr = inet_addr(home);
+	int err = bind(sock, (sockaddr *)&addr, sizeof(addr));
 	int len = sizeof(addr);
-	listen(sock, SOMAXCONN);
+	err = listen(sock, SOMAXCONN);
 	getsockname(sock, (sockaddr *)&addr, &len);
 	if (Record::mode == REC_WRITE)
 	{
-		Record::Write(&sock, sizeof(sock));
-		Record::Write(&addr, sizeof(addr));
+		Record::RW(sock);
+		Record::RW(addr);
 	}
 }
 
@@ -106,4 +108,9 @@ Connection *WinServer::AcceptClient(bool block)
 		return NULL;
 	}
 	return Connection::Build(s);
+}
+
+void WinServer::Add(FileSet *fs)
+{
+	fs->Set(sock);
 }

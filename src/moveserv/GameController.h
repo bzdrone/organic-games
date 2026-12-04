@@ -3,14 +3,14 @@
 
 #include "PlayerBase.h"
 
-class Move;
-class Game;
+class sv_Move;
+class sv_Game;
 
 class GameController : public PlayerBase {
 public:
-	GameController(Game *g);
-	Move *GetMove(int turnNumber);
-	Game *game;
+	GameController(sv_Game *g);
+	sv_Move *GetMove(int turnNumber);
+	sv_Game *game;
 };
 
 #endif

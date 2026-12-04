@@ -5,34 +5,43 @@
 
 #include "Turn.h"
 
-class Game;
+class sv_Game;
 class PlayerList;
-class Move;
+class sv_Move;
 class GameController;
 
 class MoveList;
 class TurnList;
 
 // the move database stores all the moves in a game
-class MoveDB {
+class sv_MoveDB {
 public:
-	MoveDB(Game *g);
-	~MoveDB();
+	sv_MoveDB(sv_Game *g);
+	~sv_MoveDB();
 
 	// store a move
-	void Add(Move *m);
+	void Add(sv_Move *m);
+
+	// see if any full turns are available
+	void CollectTurns(void);
 
 	// see if all moves are ready for a given turn
 	bool IsReady(int turnNum);
 
 	// get the moves of a given turn
-	Turn *Get(int turnNum);
+	sv_Turn *Get(int turnNum);
+
+	// return number of turns a player is from a target
+	int GetTurnSkew(sv_Player *p);
 
 	// examine turn and add/remove players
-	void UpdatePlayerList(Turn &turn);
+	void UpdatePlayerList(sv_Turn &turn);
+
+	// drop very old turns
+	void PurgeOldTurns(void);
 
 	// what game am i storing
-	Game *game;
+	sv_Game *game;
 
 	// next turn to archive
 	int nextTurn;
@@ -45,6 +54,9 @@ public:
 
 	// archived moves
 	TurnList *turns;
+
+	// number of old turns dropped off the turn list
+	int droppedTurns;
 
 	// unarchived moves
 	MoveList *moves;

@@ -3,9 +3,9 @@
 
 class PlayerBase;
 
-class Move {
+class sv_Move {
 public:
-	~Move();
+	~sv_Move();
 
 	// what turn is this move for
 	int turnNumber;
