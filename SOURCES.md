@@ -23,7 +23,7 @@ Pages marked edited differ from the archived copy; see
 | `game1p1.html` | 2004-02-09 | yes | `fcc061e8bf31f995…` |
 | `game1p2.html` | 2004-02-09 | yes | `1d42cb64d1e90a85…` |
 | `game1p3.html` | 2004-07-18 | yes | `e0b342a222b469be…` |
-| `gameco.html` | 2002-04-01 | yes | `850bd6edf42f2ba2…` |
+| `gameco.html` | 2002-04-01 | yes | `b89a1cea99479f68…` |
 | `gameparts.html` | 2004-07-19 | yes | `8809340480e36d6c…` |
 | `help.html` | 2004-07-20 | yes | `0c53852ffd2862fa…` |
 | `imgfile1.html` | 2001-05-01 | no | `13690e20aef4f025…` |
