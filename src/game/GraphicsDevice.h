@@ -1,19 +1,17 @@
-#ifndef _GraphicsDevice_
-#define _GraphicsDevice_
+#ifndef GraphicsDevice_H
+#define GraphicsDevice_H
+
+// created by Drone <uubp@earthlink.net> and placed in the public domain
+// modified by <Name> <Address> and placed in the public domain
 
 /*
 	This is the base class for any device that can be drawn into.
 */
 
-/*
-	The contents of this file are public domain
-*/
-
 class Palette;
 class Image;
 
-class GraphicsDevice
-{
+class GraphicsDevice {
 public:
 	virtual ~GraphicsDevice()
 	{
@@ -35,7 +33,13 @@ public:
 	virtual void DeleteSprite(int sId) = 0;
 
 	// draw a sprite at the given location with or without transparency
-	virtual void Draw(int sId, int x0, int y0, bool useTrans) = 0;
+	virtual void DrawSprite(int sId, int x0, int y0, bool useTrans) = 0;
+
+	// draw a line between the given points
+	virtual void DrawLine(int x0, int y0, int x1, int y1, int color) = 0;
+
+	// find out the dimensions of the device
+	virtual void GetSize(int &dx, int &dy) = 0;
 };
 
 #endif

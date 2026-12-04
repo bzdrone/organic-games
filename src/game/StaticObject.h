@@ -1,5 +1,8 @@
-#ifndef _StaticObject_
-#define _StaticObject_
+#ifndef STATICOBJECT_H
+#define STATICOBJECT_H
+
+// created by Drone <uubp@earthlink.net> and placed in the public domain
+// modified by <Name> <Address> and placed in the public domain
 
 #include "Object.h"
 
@@ -8,7 +11,8 @@ public:
 	StaticObject(void);
 	~StaticObject();
 
-	virtual void Init(int x, int y, int dir);
+	virtual void Init(Dist x, Dist y);
+	virtual void Load(void);
 	virtual void Draw(void);
 
 	char *spriteName;

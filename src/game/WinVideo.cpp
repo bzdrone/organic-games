@@ -42,11 +42,15 @@
 
 // includes
 #include "Common.h"
+
 #include "Video.h"
 #include "WinMain.h"
 #include "Palette.h"
 #include "Image.h"
 #include "Log.h"
+#include "App.h"
+#include "Input.h"
+#include "Options.h"
 
 // definitions & typedefs
 #define MAX_TEXTURES 1024
@@ -63,8 +67,8 @@ typedef struct _WINVIDEO_SPRITE{
 }WINVIDEO_SPRITE,*LPWINVIDEO_SPRITE;
 
 // const globals
-const int WIDTH = 320;
-const int HEIGHT = 240;
+static int WIDTH = 320;
+static int HEIGHT = 240;
 
 // declaration of WinVideo Class
 class WinVideo : public Video {
@@ -79,7 +83,18 @@ public:
 	virtual void DeleteSprite(int sId);
 
 	void Draw(int sId, int x0, int y0);
-	virtual void Draw(int sId, int x0, int y0, bool bTransparent);
+	virtual void DrawSprite(int sId, int x0, int y0, bool bTransparent);
+	virtual void DrawLine(int x0, int y0, int x1, int y1, int color);
+
+	virtual void GetSize(int &dx, int &dy)
+	{
+		dx = WIDTH;
+		dy = HEIGHT;
+	}
+
+	virtual void SetSize(int dx, int dy);
+	virtual void Clip(int x0, int y0, int x1, int y1);
+	virtual void UnClip(void);
 
 	void Blit(bool bClearBk, COLORREF cr=0);
 	void Clear(COLORREF cr=0);
@@ -95,13 +110,26 @@ public:
 	LPWINVIDEO_SPRITE winvideoSprite;
 };
 
+static void RegisterWindowClass(void);
+static void CreateMainWindow(void);
+static LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
+static void HandleMouseEvent(UINT message, LONG lParam);
+static long HandleKeyEvent(HWND hWnd, UINT message, UINT wParam, LONG lParam);
+static int MapKey(int wParam, int scan, int extended);
+
 // globals
 Video *video = NULL;
 static WinVideo *winVideo;
+short mouseX;
+short mouseY;
 
 // implementation of Video class
 void Video::Init(void)
 {
+	Options::Get("options/video/width", WIDTH, WIDTH);
+	Options::Get("options/video/height", HEIGHT, HEIGHT);
+
+	CreateMainWindow();
 	winVideo = new WinVideo();
 	video = winVideo;
 }
@@ -112,7 +140,11 @@ void Video::Clean(void)
 		delete video;
 }
 
-void Video::Update(void)
+void Video::BeginDraw(void)
+{
+}
+
+void Video::EndDraw(void)
 {
 	winVideo->Blit(true,RGB(96,96,96));
 }
@@ -218,7 +250,7 @@ void WinVideo::Blit(bool bClearBk, COLORREF cr)
 	DWORD op = SRCCOPY;
 	BOOL ok = BitBlt(videoDC, xDst, yDst, WIDTH, HEIGHT, backDC, xSrc, ySrc, op);
 	if (false && !ok)
-		console.Print("Bad Blit\n");
+		consoleLog.Print("Bad Blit\n");
 	if( bClearBk) WinVideo::Clear(cr);
 	SelectPalette( videoDC, hpal, FALSE);
 }
@@ -633,7 +665,7 @@ void WinVideo::Draw(int sId, int x0, int y0)
 *****************************************************************************/
 // Since draw will be called frequently we will not utilize the other overload here,
 // we'll just code it twice to save a couple clock cycles each time
-void WinVideo::Draw(int sId, int x0, int y0, bool bTransparent)
+void WinVideo::DrawSprite(int sId, int x0, int y0, bool bTransparent)
 {
 
 	HBITMAP hbmp;
@@ -680,4 +712,247 @@ void WinVideo::Draw(int sId, int x0, int y0, bool bTransparent)
 
 	//restore previous selections
 	SelectObject( drawDC, hbmp);
+}
+
+void WinVideo::DrawLine(int x0, int y0, int x1, int y1, int color)
+{
+	SelectObject(backDC, GetStockObject(WHITE_PEN));
+	MoveToEx(backDC, x0, y0, NULL);
+	LineTo(backDC, x1, y1);
+	SelectObject(backDC, GetStockObject(BLACK_PEN));
+}
+
+void WinVideo::SetSize(int dx, int dy)
+{
+	WIDTH = dx;
+	HEIGHT = dy;
+	RECT winRect, clientRect;
+	GetWindowRect(mainWnd, &winRect);
+	int winWidth = winRect.right - winRect.left + 1;
+	int winHeight = winRect.bottom - winRect.top + 1;
+	GetClientRect(mainWnd, &clientRect);
+	int clientWidth = clientRect.right - clientRect.left + 1;
+	int clientHeight = clientRect.bottom - clientRect.top + 1;
+	SetWindowPos(mainWnd, NULL, winRect.left, winRect.top,
+		winWidth + (WIDTH - clientWidth), winHeight + (HEIGHT - clientHeight), 0);
+	GetClientRect(mainWnd, &clientRect);
+
+	HBITMAP newBits = CreateCompatibleBitmap(videoDC, WIDTH, HEIGHT);
+	SelectObject(backDC, newBits);
+	DeleteObject(backBits);
+	backBits = newBits;
+}
+
+void WinVideo::Clip(int x0, int y0, int x1, int y1)
+{
+	HRGN hClip = CreateRectRgn(x0, y0, x1 - 1, y1 - 1);
+	SelectClipRgn(backDC, hClip);
+	DeleteObject(hClip);
+}
+
+void WinVideo::UnClip(void)
+{
+	SelectClipRgn(backDC, NULL);
+}
+
+static void RegisterWindowClass(void)
+{
+	// register the main window class for this application
+	WNDCLASS wc;
+	memset(&wc, 0, sizeof(wc));
+	wc.style = CS_HREDRAW | CS_VREDRAW | CS_OWNDC;
+	wc.lpfnWndProc = WndProc;
+	wc.lpszClassName = "Game1";
+	wc.hInstance = mainInst;
+	if (!RegisterClass(&wc))
+		exit(0);
+}
+
+static void CreateMainWindow(void)
+{
+	RegisterWindowClass();
+	// create the main window and store its handle in mainWnd
+	int x = 0;
+	int y = 0;
+	int width = WIDTH;
+	int height = HEIGHT;
+	HWND parent = 0;
+	HMENU menu = 0;
+	void *param = NULL;
+	mainWnd = CreateWindow("Game1", "GameWindow",
+		WS_OVERLAPPEDWINDOW | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN,
+		x, y, width, height,
+		parent, menu, mainInst, param);
+	if (mainWnd == NULL)
+		exit(0);
+	ShowWindow(mainWnd, SW_SHOWDEFAULT);
+	UpdateWindow(mainWnd);
+	RECT winRect, clientRect;
+	GetWindowRect(mainWnd, &winRect);
+	int winWidth = winRect.right - winRect.left + 1;
+	int winHeight = winRect.bottom - winRect.top + 1;
+	GetClientRect(mainWnd, &clientRect);
+	int clientWidth = clientRect.right - clientRect.left + 1;
+	int clientHeight = clientRect.bottom - clientRect.top + 1;
+	SetWindowPos(mainWnd, NULL, winRect.left, winRect.top,
+		width + (width - clientWidth), height + (height - clientHeight), 0);
+	GetClientRect(mainWnd, &clientRect);
+}
+
+static int entryCount = 0;
+
+static LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+{
+	long result = 0;
+
+	++entryCount;
+
+	// handle windows messages
+	if ((message >= WM_MOUSEFIRST) && (message <= WM_MOUSELAST))
+		HandleMouseEvent(message, lParam);
+	else if ((message >= WM_KEYFIRST) && (message <= WM_KEYLAST))
+		result = HandleKeyEvent(hWnd, message, wParam, lParam);
+	else {
+		switch (message) { 
+		case WM_PAINT:
+			PAINTSTRUCT ps;
+			HDC hdc;
+			hdc = BeginPaint(hWnd, &ps);
+			EndPaint(hWnd, &ps);
+			break;        
+			
+		case WM_DESTROY:
+			App::Quit();
+			PostQuitMessage(0);
+			break;
+		
+		case WM_CLOSE:
+			DestroyWindow(hWnd);
+			break;
+
+		case WM_SETFOCUS:
+			debugLog.Print("got focus\n");
+			result = (DefWindowProc(hWnd, message, wParam, lParam));
+			break;
+		case WM_KILLFOCUS:
+			debugLog.Print("kill focus\n");
+			result = (DefWindowProc(hWnd, message, wParam, lParam));
+			break;
+
+		default:
+			result = (DefWindowProc(hWnd, message, wParam, lParam));
+			break;
+		}
+	}
+
+	--entryCount;
+
+	return result;
+}
+
+static void HandleMouseEvent(UINT message, LONG lParam)
+{
+	enum { LeftBtn, RightBtn, MiddleBtn };
+	
+	switch (message) {
+	case WM_LBUTTONDOWN:
+		input->PostEvent(Input::MOUSE, LeftBtn, Input::DOWN);
+		break;
+	case WM_LBUTTONUP:
+		input->PostEvent(Input::MOUSE, LeftBtn, Input::UP);
+		break;
+	case WM_RBUTTONDOWN:
+		input->PostEvent(Input::MOUSE, RightBtn, Input::DOWN);
+		break;
+	case WM_RBUTTONUP:
+		input->PostEvent(Input::MOUSE, RightBtn, Input::UP);
+		break;
+	case WM_MOUSEMOVE:
+		mouseX = LOWORD(lParam);
+		mouseY = HIWORD(lParam);
+		break;
+	}
+}
+
+static long HandleKeyEvent(HWND hWnd, UINT message, UINT wParam, LONG lParam)
+{
+	int scan = (lParam >> 16) & 0xff;
+	int extended = (lParam >> 24) & 0x1;
+	int button = MapKey(wParam, scan, extended);
+	switch (message) {
+	case WM_KEYDOWN:
+		if (lParam & (1 << 30))
+		{
+			// auto repeat
+		}
+		else
+		{
+			// debugLog.Print("keydown(%d): %d, scan(0x%x)\n", entryCount, button, scan);
+			input->PostEvent(Input::KEYBOARD, button, Input::DOWN);
+		}
+		break;
+	case WM_KEYUP:
+		// debugLog.Print("keyup(%d): %d, scan(0x%x)\n", entryCount, button, scan);
+		input->PostEvent(Input::KEYBOARD, button, Input::UP);
+		break;
+	default:
+		return DefWindowProc(hWnd, message, wParam, lParam);
+	}
+	return 0;
+}
+
+static int MapKey(int wParam, int scan, int extended)
+{
+	int key;
+	switch (wParam) {
+	case VK_SPACE:
+		key = ' ';
+		break;
+	case VK_ESCAPE:
+		key = '\033';
+		break;
+	case VK_RETURN:
+		key = '\r';
+		break;
+	case VK_UP:
+		key = ASCII_US;
+		break;
+	case VK_DOWN:
+		key = ASCII_LF;
+		break;
+	case VK_LEFT:
+		key = ASCII_BS;
+		break;
+	case VK_RIGHT:
+		key = ASCII_FS;
+		break;
+	case VK_OEM_COMMA:
+		key = ',';
+		break;
+	case VK_OEM_PERIOD:
+		key = '.';
+		break;
+	case VK_OEM_4:
+		key = '[';
+		break;
+	case VK_OEM_6:
+		key = ']';
+		break;
+	default:
+		switch (scan)
+		{
+		case 0x29:
+			// DIK_GRAVE
+			key = '~';
+			break;
+		default:
+			if ((wParam >= 'A') && (wParam <= 'Z'))
+				key = 'a' + (wParam - 'A');
+			else
+				key = wParam;
+			break;
+		}
+		break;
+	}
+	return key;
 }

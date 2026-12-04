@@ -30,12 +30,35 @@ SRCS = \
 	Ship.cpp \
 	Cargo.cpp \
 	Tree.cpp \
-	Bullet.cpp
+	Bullet.cpp \
+	Sync.cpp \
+	Bomb.cpp \
+	Missile.cpp \
+	PurchaseDisplay.cpp \
+	ImpulseDecoder.cpp \
+	Storage.cpp \
+	Interface.cpp \
+	Record.cpp \
+	WinSystem.cpp \
+	Display.cpp \
+	Base.cpp \
+	Truck.cpp \
+	WinSound.cpp \
+	Quit.cpp \
+	Escape.cpp \
+	Shell.cpp \
+	Game.cpp \
+	Team.cpp \
+	Menu.cpp \
+	Radar.cpp \
+	PlayerDisplay.cpp
 
 OBJS  = $(SRCS:.cpp=.o)
 
-game2.exe: $(OBJS)
-	g++ -g -o game2.exe -mwindows $(OBJS)
+LIBS = -lwsock32
+
+game1.exe: $(OBJS)
+	g++ -g -o game1.exe -mwindows $(OBJS) $(LIBS)
 
 .cpp.o:
 	g++ -c $(CFLAGS) -o $@ $<

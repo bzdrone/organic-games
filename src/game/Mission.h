@@ -1,9 +1,11 @@
 #ifndef MISSION_H
 #define MISSION_H
 
+// written by Drone <uubp@earthlink.net> and placed in the public domain
+// modified by <Name> <Address> and placed in the public domain
+
 class Object;
 class Player;
-class Ship;
 
 class Mission {
 public:
@@ -13,6 +15,7 @@ public:
 	// destroy the current mission
 	static void Destroy(void);
 
+	Mission(void);
 	virtual ~Mission();
 
 	// set initial conditions for mission
@@ -21,11 +24,8 @@ public:
 	// update mission conditions
 	virtual void Update(void);
 
-	// save mission state
-	virtual void Save(void);
-
-	// load mission conditions from saved state
-	virtual void Load(void);
+	// store mission state
+	virtual void Store(void);
 
 	// a new object was created
 	virtual void CreateObject(Object *o);
@@ -42,14 +42,17 @@ public:
 	// finish mission with a win
 	void Win(void);
 
-	// finish mission with a Loss
+	// finish mission with a loss
 	void Lose(void);
+
+	virtual void Save(void);
+	virtual void Load(void);
+
+	// mission type
+	unsigned int type;
 };
 
 // current mission
 extern Mission *mission;
-
-// local player's ship
-extern Ship *ship;
 
 #endif

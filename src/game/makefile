@@ -7,6 +7,9 @@ gcc:
 bcc:
 	make -fbcc.mak
 
+palm:
+	make -f palm.mak
+
 clean:
 	$(RM) *.o
 	$(RM) *.obj

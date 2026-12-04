@@ -1,0 +1,41 @@
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "game", "game.vcproj", "{EF16EE08-58BD-4EE2-A0CF-4291EAA2AE04}"
+	ProjectSection(ProjectDependencies) = postProject
+		{36361A6F-38F4-40B8-BCD1-C9C878001B4D} = {36361A6F-38F4-40B8-BCD1-C9C878001B4D}
+		{371D4AD2-D934-42B0-A6BC-0CC7BE78A8F5} = {371D4AD2-D934-42B0-A6BC-0CC7BE78A8F5}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "lib1", "..\lib1\lib1.vcproj", "{371D4AD2-D934-42B0-A6BC-0CC7BE78A8F5}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "moveserv", "moveserv\moveserv.vcproj", "{36361A6F-38F4-40B8-BCD1-C9C878001B4D}"
+	ProjectSection(ProjectDependencies) = postProject
+		{371D4AD2-D934-42B0-A6BC-0CC7BE78A8F5} = {371D4AD2-D934-42B0-A6BC-0CC7BE78A8F5}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 1
+		SccProjectUniqueName0 = game.vcproj
+		SccProjectName0 = \u0022$/game1/game\u0022,\u0020CAAAAAAA
+		SccLocalPath0 = .
+		SccProvider0 = MSSCCI:Perforce\u0020SCM
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EF16EE08-58BD-4EE2-A0CF-4291EAA2AE04}.Debug|Win32.ActiveCfg = Debug|Win32
+		{EF16EE08-58BD-4EE2-A0CF-4291EAA2AE04}.Debug|Win32.Build.0 = Debug|Win32
+		{EF16EE08-58BD-4EE2-A0CF-4291EAA2AE04}.Release|Win32.ActiveCfg = Release|Win32
+		{EF16EE08-58BD-4EE2-A0CF-4291EAA2AE04}.Release|Win32.Build.0 = Release|Win32
+		{371D4AD2-D934-42B0-A6BC-0CC7BE78A8F5}.Debug|Win32.ActiveCfg = Debug|Win32
+		{371D4AD2-D934-42B0-A6BC-0CC7BE78A8F5}.Release|Win32.ActiveCfg = Release|Win32
+		{36361A6F-38F4-40B8-BCD1-C9C878001B4D}.Debug|Win32.ActiveCfg = Debug|Win32
+		{36361A6F-38F4-40B8-BCD1-C9C878001B4D}.Release|Win32.ActiveCfg = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,46 @@
+verify that hang bugs are not in moveserver
+make sure join is reliable
+make sure we handle all possible joins/leaves during join
+support larger move data size
+define special move for signaling
+rename app states
+separate out client
+make sdl client
+use anet for networking
+use zlib for compression
+use wxwindows or tk for ui?
+mac version
+dreamcast version
+integrate moveserver
+rename options.ini
+integrate options.ini & network.ini
+parse floats in options.cpp
+credits
+custom memory alloc
+fonts from pcx
+implement app states as recursive descent
+
+separate source into gamelib,toollib,game
+Classes
+button
+page
+menu
+textbox
+
+Methods
+hide
+iswithin
+
+Classes
+SavedGame
+Resource
+Message
+Storage
+
+Methods
+write(bool)
+write(float,min,max,bits)
+write(unsigned int,bits)
+
+encrypt
+decrypt

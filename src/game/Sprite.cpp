@@ -50,7 +50,7 @@ void Sprite::Init(void)
 		Options::Get(param, sprite.x1);
 		sprintf(param, "sprites/%s/y1", sprite.name);
 		Options::Get(param, sprite.y1);
-		sprintf(param, "sprites/%s/xO)", sprite.name);
+		sprintf(param, "sprites/%s/xO", sprite.name);
 		Options::Get(param, sprite.xO, sprite.x0);
 		sprintf(param, "sprites/%s/yO", sprite.name);
 		Options::Get(param, sprite.yO, sprite.y0);

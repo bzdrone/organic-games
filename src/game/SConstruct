@@ -1,0 +1,19 @@
+env = Environment()
+env.Append(CCFLAGS = '-g -I../lib1')
+env.Append(LINKFLAGS = '-lpng')
+
+target = 'game-test.exe'
+test_source = ['test.cpp']
+game_source = [
+	'Image.cpp', 'Palette.cpp', 'ImageFile.cpp', 'Sprite.cpp', 'PngVideo.cpp',
+	'Vec2.cpp', 'Trig.cpp',
+	'Object.cpp', 'StaticObject.cpp', 'DynamicObject.cpp', 'Ship.cpp', 'Tree.cpp',
+	'Camera.cpp'
+]
+lib1_source = [
+	    '../lib1/Log.cpp', '../lib1/Options.cpp'
+	    '../lib1/UnixError.cpp'
+	    ]
+source = test_source + game_source + lib1_source
+
+env.Program(target, source)

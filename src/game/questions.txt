@@ -1,0 +1,5 @@
+should all/most balance values be stored in the same file
+who should deduct the cost of building objects (the base or the team)
+should values like tank cost be kept by the options system or should we declare variables like tankCost in tank.cpp
+one header to include lots of other headers or include only the headers needed per module
+how do we handle state machines where there is state kept by the state machine and state kept by the states

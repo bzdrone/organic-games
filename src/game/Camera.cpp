@@ -1,3 +1,5 @@
+#include "Common.h"
+
 /*****************************************************************************
 *
 * MODULE: Camera.CPP
@@ -7,63 +9,102 @@
 *
 * DISTRIBUTION: Entered into Pubic Domain, freely distributable
 *
-* PURPOSE:	Game1 declaration and implementation of SideScrollerCamera Class
-*           Game1 implementation of Camera Class
+* PURPOSE:	Game1 implementation of Camera Class
 *
 * CREATED:  ?  Drone
 * MODIFIED:	05/04/00 [Chuck]
+* MODIFIED: 04/22/03 Drone - convert to float
+* MODIFIED: 05/03/03 Drone - moved game specific camera out
 *
 *****************************************************************************/
 
-#include "Common.h"
-#include "Object.h"
 #include "Camera.h"
+#include "App.h"
 #include "World.h"
+#include "Object.h"
 #include "Ship.h"
 #include "Mission.h"
 #include "Timer.h"
 #include "World.h"
+#include "Player.h"
+#include "Video.h"
 
-class SideScrollerCamera:public Camera {
-public:
-	virtual void Update( void );
-	SideScrollerCamera( void );
-protected:
-	int iDirectionalOffset;		// horizontal offset for directional change
-	int iCameraSpeed;			// speed of camera in cm/msec
-};
+int Camera::screenPixels = 240;
+int Camera::screenMeters = 50;
 
-SideScrollerCamera cam1;
-Camera *camera = &cam1;
+Camera *cameras[2];
+Camera *camera;
 
-inline int CM2PIX(int cm)
+inline Dist D2PIX(Dist d)
 {
-	int SCREEN_PIX = 240;
-	int SCREEN_CM = M2CM(50);
-	int pix = cm * SCREEN_PIX / SCREEN_CM;
+	Dist SCREEN_PIX = Dist(Camera::screenPixels);
+	Dist SCREEN_D = M2D(Camera::screenMeters);
+	Dist pix = (d * SCREEN_PIX / SCREEN_D);
 	return pix;
 }
 
-inline int PIX2CM(int pix)
+struct CameraClassInfo {
+	char *name;
+	unsigned int classId;
+	Camera *(*CreateFn)(int slot);
+};
+
+extern Camera *CreateSideScroller(int slot);
+
+CameraClassInfo cameraClassTable[] =
 {
-	int SCREEN_PIX = 240;
-	int SCREEN_CM = M2CM(50);
-	int cm = pix * SCREEN_CM / SCREEN_PIX;
-	return cm;
+	{ "SideScroller", 'SSCL', CreateSideScroller },
+};
+
+static int FindClass(const char *name)
+{
+	int i;
+	for (i = 0; i < SIZEOF(cameraClassTable); i++)
+	{
+		if (strcmp(cameraClassTable[i].name, name) == 0)
+			break;
+	}
+	if (i == SIZEOF(cameraClassTable))
+		return -1;
+	return i;
+}
+
+void Camera::Create(char *type, int slot)
+{
+	if (cameras[slot])
+	{
+		delete cameras[slot];
+		cameras[slot] = NULL;
+	}
+	int i = FindClass(type);
+	if (i < 0)
+		cameras[slot] = new Camera();
+	else
+		cameras[slot] = (*cameraClassTable[i].CreateFn)(slot);
 }
 
 Vec2 Camera::Transform(Vec2 const &wPos)
 {
 	Vec2 sPos;
-	sPos.x = CM2PIX(wPos.x - ixPos);
-	sPos.y = 240 - CM2PIX(wPos.y - iyPos);
+	sPos.x = screenOrigin.x + D2PIX(wPos.x - ixPos);
+	sPos.y = screenOrigin.y + 240 - D2PIX(wPos.y - iyPos);
 	return sPos;
 }
 
 void Camera::GetViewBox(Vec2 &lowerLeft, Vec2 &upperRight)
 {
 	lowerLeft = Vec2(ixPos, iyPos);
-	upperRight = Vec2(ixPos + PIX2CM(320), iyPos + PIX2CM(240));
+	upperRight = Vec2(ixPos + PIX2D(320), iyPos + PIX2D(240));
+}
+
+void Camera::Begin(void)
+{
+	video->Clip((int)screenOrigin.x, (int)screenOrigin.y, (int)screenOrigin.x + 320, (int)screenOrigin.y + 240);
+}
+
+void Camera::End(void)
+{
+	video->UnClip();
 }
 
 void Camera::Update( void )
@@ -74,63 +115,7 @@ Camera::Camera( void )
 {
 	ixPos = 0;
 	iyPos = 0;
-}
 
-/**********************************************************************************
-*
-* SideScrollerCamera::Update
-* Update the camera state
-*
-**********************************************************************************/
-void SideScrollerCamera::Update( void )
-{
-	if (ship == NULL)
-		return;
-
-	int iTimeRefMsecs = World::timer->GetDelta();
-
-	//the next line *should* take into account the sprite width not use 40=80/2
-	int iTarget = ship->pos.x - PIX2CM(160 - 40);
-	int iTargetDelta;
-
-	if( ship->dir == 1 )
-		iTarget += iDirectionalOffset;
-	else
-		if( ship->dir == 3 )
-			iTarget -= iDirectionalOffset;
-
-	// decide which direction to move the camera
-	iTargetDelta = iTarget - ixPos;
-
-	// if it's rightwise then move the camera to the right
-	if( iTargetDelta > 0 )
-	{
-		ixPos += (iCameraSpeed*iTimeRefMsecs);
-		if( ixPos > iTarget )
-			ixPos = iTarget;
-		return;
-	}
-	// if the direction is leftwise then move the camera to the left
-	if( iTargetDelta < 0 )
-	{
-		ixPos -= (iCameraSpeed*iTimeRefMsecs);
-		if( ixPos < iTarget )
-			ixPos = iTarget;
-	}
-}
-
-
-/**********************************************************************************
-*
-* SideScrollerCamera constructor
-* Initialize the camera!
-*
-**********************************************************************************/
-SideScrollerCamera::SideScrollerCamera( void )
-{
-	// set the directional offset for this default side scroller camera
-	iDirectionalOffset = 1200;
-
-	// set the camera speed (cm/msec) for this default camera
-	iCameraSpeed = 3;
+	screenOrigin = Vec2(0, 0);
+	screenSize = Vec2(320, 240);
 }

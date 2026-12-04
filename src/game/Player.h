@@ -1,12 +1,33 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-class Ship;
+// created by Drone <uubp@earthlink.net> and placed in the public domain
+// modified by <Name> <Address> and placed in the public domain
+
+#include "Controls.h"
+#include "Move.h"
+#include "Object.h"
+
+class Team;
+class ImpulseDecoder;
+
+enum {
+	SERVER_PLAYER_ID = 0
+};
 
 // this class contains info about a player
 class Player {
 public:
+	static void StoreAll(void);
+
 	Player(int id);
+	~Player();
+
+	// save player state
+	void Store(void);
+
+	// add this player to the game (used by join)
+	void Add(void);
 
 	// this player joined
 	void Join(int turn);
@@ -15,12 +36,22 @@ public:
 	void Leave(int turn);
 
 	// send locally sampled move
-	void SetMove(void);
+	void SetMove(int pad);
 
 	// set controls for this player
 	void GetMove(char *data);
 
-	void SetShip(Ship *o);
+	void SetVehicle(Object *o);
+
+	Object *GetVehicle(void)
+	{
+		return vehicle;
+	}
+
+	int GetTeam(void)
+	{
+		return team;
+	}
 
 	int id;
 	char name[64];
@@ -33,21 +64,28 @@ public:
 	// how many times has my ship been killed
 	int deaths;
 
-	// what ship am i driving
-	Ship *ship;
+	// what team am i on
+	int team;
 
-	struct Controls {
-		bool up;
-		bool right;
-		bool down;
-		bool left;
-		bool jump;
-		bool fire;
-	} controls;
+	// what vehicle am i driving
+	Object *vehicle;
+
+	// what are my current control settings
+	Controls controls;
+
+	// sending data instead of a normal move
+	char moveData[MAX_MOVE_DATA];
+	int moveDataSize;
+
+	ImpulseDecoder *decoder;
+
+	// the player that we are sharing the session with
+	Player *sessionPlayer;
 };
 
 // this class maintains a list of players
-class PlayerList : public list<Player *> {
+class PlayerList : public list<Player *>
+{
 public:
 	Player *Find(int id)
 	{
@@ -73,6 +111,12 @@ public:
 			}
 		}
 	}
+	void Clear(void);
+	void Store(void);
+	void Check(void);
 };
+
+// list of players currently in the game
+extern PlayerList players;
 
 #endif

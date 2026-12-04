@@ -1,38 +1,54 @@
-#ifndef _Timer_
-#define _Timer_
+#ifndef TIMER_H
+#define TIMER_H
 
-class Timer
-{
+// created by Drone <uubp@earthlink.net> and placed in the public domain
+// modified by <Name> <Address> and placed in the public domain
+
+#include "Storage.h"
+#include "Clock.h"
+
+class Timer {
 public:
+	// construct an undefined timer
+	Timer()
+	{
+	}
+
 	// create a timer with a given start time
-	Timer(int start)
+	Timer(Time start)
 	{
 		time = start;
 		delta = 0;
 	}
 
 	// add time to the timer (or subtract)
-	void Add(int dt)
+	void Add(Time dt)
 	{
 		delta = dt;
 		time += delta;
 	}
 
 	// get the current time
-	int GetTime(void)
+	Time GetTime(void)
 	{
 		return time;
 	}
 
 	// get the last delta time
-	int GetDelta(void)
+	Time GetDelta(void)
 	{
 		return delta;
 	}
 
+	void Store(void)
+	{
+		StoreData(time);
+		StoreData(delta);
+	}
+
 protected:
-	int time;
-	int delta;
+	Time time;
+	Time delta;
 };
 
 #endif

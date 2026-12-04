@@ -12,6 +12,7 @@
 *
 * CREATED:  ?  Drone
 * MODIFIED:	03/26/00 [Chuck]
+* MODIFIED: 12/??/02 Drone (make texture size a power of 2)
 *
 *****************************************************************************/
 
@@ -29,6 +30,10 @@
 #include "Font.h"
 #include "Image.h"
 
+#include "ImageFile.h"
+#include "Options.h"
+#include "Palette.h"
+
 // declaration of WinFont Class
 class WinFont : public Font {
 public:
@@ -43,6 +48,8 @@ public:
 	int GetHeight(void);
 	// GetWidth could be changed to return the width of a specific char later
 	int GetWidth(void);
+
+	void GetPos(char c, int imgWidth, int &x, int &y);
 
 	virtual void Draw(int x0, int y0, int &x1, int &y1, char *sz, bool draw);
 
@@ -114,6 +121,26 @@ WinFont::WinFont(char *name, int size)
 	sId = new int[128];
 	//read the font into the image
 	image = GetFont( name, size );
+
+#if 0
+	// enable this to generate font image files
+	char fontName[32];
+	sprintf(fontName, "%s_%d", name, size);
+	Palette *pal = new Palette();
+	for (int i = 0; i < 256; i++)
+		pal->colors[i] = Color(i, i, i);
+	pal->colors[1] = Color(255, 255, 255);
+	ImageFile::Write(fontName, image, pal);
+	delete pal;
+
+	char option[32];
+	Options::Clear(fontName);
+	sprintf(option, "%s/font/width", fontName);
+	Options::Set(option, width);
+	sprintf(option, "%s/font/height", fontName);
+	Options::Set(option, height);
+	Options::Save(fontName);
+#endif
 }
 
 /*****************************************************************************
@@ -152,10 +179,14 @@ int WinFont::GetSprite(char c)
 	
 	// If we haven't loaded up this sprite yet, do it.
 	if( sId[cx]<=0 )
+	{
+		int x, y;
+		GetPos(cx, image->width, x, y);
 		sId[cx]= graphicsDevice->AddSprite( tId, 
-									cx*width, 0,
-									(cx+1)*width, height,
+									x, y,
+									x+width, y+height,
 									0, 0);
+	}
 
 	// Return the sprite ID here.
 	return sId[cx];
@@ -285,6 +316,18 @@ int WinFont::GetWidth( void )
 	return width;
 }
 
+/***************
+GetPos
+***************/
+void WinFont::GetPos(char c, int imgWidth, int &x, int &y)
+{
+	int rowCount = imgWidth / width;
+	x = c % rowCount;
+	y = c / rowCount;
+	x *= width;
+	y *= height;
+}
+
 /*****************************************************************************
 *
 * MODULE:	textOut
@@ -315,7 +358,7 @@ void WinFont::Draw(int x0, int y0, int &x1, int &y1, char *str, bool draw)
 	for(i=0; i<num; i++)
 	{
 		if (draw)
-			graphicsDevice->Draw( GetSprite(str[i]), x1, y1, true);
+			graphicsDevice->DrawSprite( GetSprite(str[i]), x1, y1, true);
 		x1+=width;
 	}
 	y1+=height;
@@ -377,8 +420,13 @@ Image* WinFont::GetFont(char *name, int size)
 	height = cellsize.cy;
 
 	// Calculate the extents of our texture
+#if 0
 	w = 128*width;
 	h = height;
+#else
+	w = 256;
+	h = 256;
+#endif
 	// The adjusted width must be DWORD aligned.  It already will be because it's
 	// divisible by 128, but let's worry about it just for fun.
 	aw = (((w+3)>>2)<<2);
@@ -407,7 +455,17 @@ Image* WinFont::GetFont(char *name, int size)
 	COLORREF oldTextColor=SetTextColor( memDC,RGB(255,255,255));
 
 	// output our char string into the memDC/bitmap
-	TextOut( memDC, 0,0, sz, strlen(sz) );
+	for (i = 0; i < 128; i++)
+	{
+		char c = (char)i;
+		if (c < 32)
+			c = 32;
+		int x, y;
+		GetPos(i, pimage->width, x, y);
+		sz[0] = c;
+		sz[1] = 0;
+		TextOut( memDC, x, y, sz, strlen(sz) );
+	}
 
 	// restore previous colors just for good form
 	SetBkColor( memDC,oldBkColor);
