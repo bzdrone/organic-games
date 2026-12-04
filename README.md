@@ -32,10 +32,11 @@ Links on the pages that once pointed to zip files lead to the matching folder un
 only the latest version of each program is kept.
 
 `tools/` has an MSYS2 build file and a script (`make_sprites.py`) that draws replacement
-sprites. They were written for the earlier version of the game (82 files) and do not
-yet build the current code, which needs more work. The replacement art is code-rendered: an
-AI coding agent wrote the script that draws it (see [AI-ASSISTANCE.md](AI-ASSISTANCE.md)).
-The code is otherwise as archived, except one logged edit in `WinVideo.cpp`.
+sprites. The game, with the shared library and move server, builds with them and shows its
+menu; the other programs are not built yet. The replacement art is code-rendered: an
+AI coding agent wrote the script that draws it (see [AI-ASSISTANCE.md](AI-ASSISTANCE.md)),
+and the same agent wrote the XInput controller module. The code is otherwise as archived,
+except the logged edits.
 
 Links to outside sites are disabled: `.invalid` is added to each host
 name, because the old sites are gone and their domains may now belong to
