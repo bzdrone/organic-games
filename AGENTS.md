@@ -129,8 +129,24 @@ exists. Never force-add anything from it.
 - **Dates come from evidence, not git.** Commits use today's date; history
   is shown by Wayback capture dates and original file dates.
 
-## Before publishing
+## Before pushing
 
-Run the author's public-review checklist (kept outside this repository)
-and report each section.
-Keep `AI-ASSISTANCE.md` an exact copy of the author's master copy.
+Never push on your own initiative. The author reviews first, and pushes
+only on their say-so. No automated hooks: the review is a deliberate
+step. Before the author reviews, run these and report each result:
+
+- The author's public-review checklist (kept outside this repository);
+  report each section.
+- **Scan the whole history, not just the latest files**: every commit's
+  files and messages, for anything the rules above say must not appear
+  (other people's surnames, handles, emails, personal web addresses,
+  names or IDs in address paths, newsgroup headers, redacted text) and
+  for private or other-project paths and names. Use the generic patterns
+  as well as the private term list.
+- If unpushed history holds a leak, rewrite the history to remove it
+  (keep the commits; don't just add a fixing commit), then confirm the
+  old objects are gone.
+- Restored pages keep their original line endings, and each hash in
+  `SOURCES.md` matches its file.
+- Every `TBD:` marker is resolved.
+- `AI-ASSISTANCE.md` is an exact copy of the author's master copy.
