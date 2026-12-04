@@ -97,10 +97,10 @@ exists. Never force-add anything from it.
   wrote to the author or to a newsgroup) by first name only; people who
   published public pages — fan sites, tools, libraries, academic pages —
   keep their site names and addresses (with `.invalid`). A real name
-  inside an address is replaced with `user-removed`; handles and IDs
-  in addresses of public pages may stay. Exempt: well-known public
-  resources published under their authors' names (Allegro, MinGW,
-  Amit's page, academic paper lists). Never leave an address next to an anonymized
+  inside an address is replaced with `user-removed`, and so is any
+  user or account path segment (`/~name/`, a handle or ID), with no
+  exemptions; only the author's own account and site or project names
+  may stay. Never leave an address next to an anonymized
   person that would identify them (e.g. their mail domain).
 - **Contributors by first name only.** Keep first names; remove surnames.
   Each removal is an edit listed in `CHANGES.md`. The aim is that nothing
