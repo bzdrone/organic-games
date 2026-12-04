@@ -23,9 +23,7 @@ CFG=tool1 - Win32 Debug
 
 # Begin Project
 # PROP AllowPerConfigDependencies 0
-# PROP Scc_ProjName ""
-# PROP Scc_LocalPath ""
-CPP=cl.exe
+CPP=snCl.exe
 RSC=rc.exe
 
 !IF  "$(CFG)" == "tool1 - Win32 Release"
@@ -47,7 +45,7 @@ RSC=rc.exe
 BSC32=bscmake.exe
 # ADD BASE BSC32 /nologo
 # ADD BSC32 /nologo
-LINK32=link.exe
+LINK32=snLink.exe
 # ADD BASE LINK32 kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /nologo /subsystem:console /machine:I386
 # ADD LINK32 kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /nologo /subsystem:console /machine:I386
 
@@ -65,13 +63,13 @@ LINK32=link.exe
 # PROP Ignore_Export_Lib 0
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_CONSOLE" /D "_MBCS" /YX /FD /GZ /c
-# ADD CPP /nologo /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_CONSOLE" /D "_MBCS" /YX /FD /GZ /c
+# ADD CPP /nologo /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_CONSOLE" /D "_MBCS" /FR /YX /FD /GZ /c
 # ADD BASE RSC /l 0x409 /d "_DEBUG"
 # ADD RSC /l 0x409 /d "_DEBUG"
 BSC32=bscmake.exe
 # ADD BASE BSC32 /nologo
 # ADD BSC32 /nologo
-LINK32=link.exe
+LINK32=snLink.exe
 # ADD BASE LINK32 kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /nologo /subsystem:console /debug /machine:I386 /pdbtype:sept
 # ADD LINK32 kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /nologo /subsystem:console /debug /machine:I386 /pdbtype:sept
 
@@ -86,11 +84,11 @@ LINK32=link.exe
 # PROP Default_Filter "ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe"
 # Begin Source File
 
-SOURCE=.\data\final.ini
+SOURCE=.\data\missile.ini
 # End Source File
 # Begin Source File
 
-SOURCE=.\data\final.pcx
+SOURCE=.\data\missile.pcx
 # End Source File
 # Begin Source File
 
@@ -102,11 +100,11 @@ SOURCE=.\data\pal1.pcx
 # End Source File
 # Begin Source File
 
-SOURCE=.\data\ship.ini
+SOURCE=.\data\set1.ini
 # End Source File
 # Begin Source File
 
-SOURCE=.\data\Ship.pcx
+SOURCE=.\data\set1.pcx
 # End Source File
 # Begin Source File
 
@@ -118,15 +116,27 @@ SOURCE=.\data\Soldier.pcx
 # End Source File
 # Begin Source File
 
+SOURCE=.\data\sprites.ini
+# End Source File
+# Begin Source File
+
+SOURCE=.\data\sprites.pcx
+# End Source File
+# Begin Source File
+
 SOURCE=.\data\tank.ini
 # End Source File
 # Begin Source File
 
 SOURCE=.\data\Tank.pcx
 # End Source File
+# End Group
+# Begin Group "Doc"
+
+# PROP Default_Filter ""
 # Begin Source File
 
-SOURCE=.\Tool.txt
+SOURCE=.\readme.htm
 # End Source File
 # End Group
 # Begin Source File

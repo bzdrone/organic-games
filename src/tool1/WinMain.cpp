@@ -17,14 +17,16 @@
 //
 //////////////////////////////////////////////////////////////////
 
-#include "options.h"
+#include <stdlib.h>
+
+#include "Options.h"
 #include "pcxfile.h"
 #include "palette.h"
 #include "Image32.h"
 #include "Image8.h"
 #include "ImageUtils.h"
-#include "stdlib.h"
-#include "log.h"
+#include "Log.h"
+#include "Error.h"
 
 enum {	OUTPUT_GFXPLUSINIS = 0,	// the way Drone needs it.
 		OUTPUT_GFXALLINFO		// the way Steve needs it.
@@ -50,6 +52,20 @@ char imagefileout[CHARBUF];
 char * optionout = NULL;
 char * paletteout = NULL;
 
+// wbp's options to change the default behavior
+const absoluteOriginsDefault = false;
+const prependGroupNameDefault = true;
+const outputAbsoluteOriginsDefault = false;
+const outputBase0Default = false;
+const pluralGlobalDefault = true;
+char fileStringDefault[] = "name";
+bool absoluteOrigins;
+bool prependGroupName;
+bool outputAbsoluteOrigins;
+bool outputBase0;
+bool pluralGlobal;
+char *globalsString;
+char *fileString;
 
 // Wrappers for Options Class. The fact we need them suggests we may have
 // a problem somewhere in the options spec - never mind now, in we go.  :-)
@@ -216,10 +232,10 @@ fprintf(fp,"animation packages to be used as a source of input for this program.
 fprintf(fp,"\n");
 fprintf(fp,"Have fun, & see you in the next version.\n");
 fprintf(fp,"\n");
-fprintf(fp,"Steve T. 31 July 2000\n");
+fprintf(fp,"Steve 31 July 2000\n");
 fprintf(fp,"\n");
 
-printf("Tool1 v 1.0\nBy Steve\nFor Drone's Organic Games Project\nThis program is public domain\nInstructions written to file tool.txt\n");
+printf("Tool1 v 1.0\nBy Steve\nFor Drones Organic Games Project\nThis program is public domain\nInstructions written to file tool.txt\n");
 
 fclose(fp);
 return(1);
@@ -249,6 +265,16 @@ Options::Get("options/input/fileCount", num_imagefiles, 0);
 Options::Get("options/output/width" , final_width , 640);
 Options::Get("options/output/height", final_height, 480);
 Options::Get("options/output/style" , outputstyle, 0);
+
+int value;
+Options::Get("options/output/absoluteOrigins", value, outputAbsoluteOriginsDefault ? 1 : 0);
+outputAbsoluteOrigins = (value != 0);
+Options::Get("options/output/base0", value, outputBase0Default ? 1 : 0);
+outputBase0 = (value != 0);
+Options::Get("options/output/pluralGlobal", value, pluralGlobalDefault ? 1 : 0);
+pluralGlobal = (value != 0);
+globalsString = pluralGlobal ? "globals" : "global";
+Options::Get("options/output/fileString", fileString, fileStringDefault);
 
 if((outputstyle <  OUTPUT_GFXPLUSINIS) || (outputstyle > OUTPUT_GFXALLINFO))
 	outputstyle = OUTPUT_GFXPLUSINIS;
@@ -285,7 +311,7 @@ if(outputstyle == OUTPUT_GFXALLINFO)
 // So we set it now to zero, & change it later.
 
 imagesdone = 0;
-status = SetOption(optionout, "globals", "spriteCount", imagesdone);
+status = SetOption(optionout, globalsString, "spriteCount", imagesdone);
 
 return(1);
 }
@@ -314,14 +340,12 @@ if(paletteout)
 
 	if(!status)
 		{
-		printf("Unable to load palatte file %s\n", palfilename);
-		exit(0);
+		Error::Fatal("Unable to load palatte file %s\n", palfilename);
 		}
 	}
 else
 	{
-	printf("No palette file specifiedfor output\n");
-	exit(0);
+	Error::Fatal("No palette file specifiedfor output\n");
 	}
 
 return(1);
@@ -374,7 +398,7 @@ else
 	if(!secname)
 		return(0);
 		
-	printf("%s : %s...", optname, secname);
+	console.Print("%s : %s...", optname, secname);
 
 	// read image coordinate data from options file.
 
@@ -384,20 +408,24 @@ else
 	status = GetOption(file, secname, "y1", src_y1, 0);
 	status = GetOption(file, secname, "xO", src_xO, 0);
 	status = GetOption(file, secname, "yO", src_yO, 0);
+
+	if (absoluteOrigins)
+		{
+		src_xO -= src_x0;
+		src_yO -= src_y0;
+		}
 	}
 
 // Check image data is valid
 
 if(src_x1 <= src_x0)
 	{
-	printf("Invalid x1,x0 coordinates\n");
-	exit(0);
+	Error::Fatal("Invalid x1,x0 coordinates\n");
 	}
 
 if(src_y1 <= src_y0)
 	{
-	printf("Invalid y1,y0 coordinates\n");
-	exit(0);
+	Error::Fatal("Invalid y1,y0 coordinates\n");
 	}
 
 // Set other image info
@@ -405,15 +433,15 @@ if(src_y1 <= src_y0)
 width  = src_x1 - src_x0;
 height = src_y1 - src_y0;
 
-if(src_xO >= width)
+if((src_xO >= width) || (src_xO < 0))
 	{
-	printf("error : x origin outside sprite, setting to 0..");
+	Error::Warn("error : x origin outside sprite, setting to 0..");
 	src_xO = 0;
 	}
 
-if(src_yO >= width)
+if((src_yO >= height) || (src_yO < 0))
 	{
-	printf("error : y origin outside sprite, setting to 0..");
+	Error::Warn("error : y origin outside sprite, setting to 0..");
 	src_yO = 0;
 	}
 
@@ -448,7 +476,7 @@ if(outputstyle == OUTPUT_GFXPLUSINIS)
 
 	if((dst_r.x1 > finalimage.width) || (dst_r.y1 > finalimage.height))
 		{
-		printf("Final image too small %s %d\n", file, im);	
+		Error::Warn("Final image too small %s %d\n", file, im);	
 		}
 
 	// Copy image
@@ -468,19 +496,32 @@ if(outputstyle == OUTPUT_GFXPLUSINIS)
 
 	if(im > 0)
 		{
-		sprintf(newsecname, "%s_%s", file, secname);
+		if(prependGroupName)
+			{
+			sprintf(newsecname, "%s_%s", file, secname);
+			}
+		else
+			{
+			sprintf(newsecname, "%s", secname);
+			}
 		}
 	else
 		{
 		sprintf(newsecname, "%s", file);
 		}
 
+	if(outputAbsoluteOrigins)
+	{
+		src_xO += dst_r.x0;
+		src_yO += dst_r.y0;
+	}
+
 	status = SetOption(optionout, newsecname, "x0", dst_r.x0);
 	status = SetOption(optionout, newsecname, "y0", dst_r.y0);
 	status = SetOption(optionout, newsecname, "x1", dst_r.x1);
 	status = SetOption(optionout, newsecname, "y1", dst_r.y1);
 	status = SetOption(optionout, newsecname, "xO", src_xO);
-	status = SetOption(optionout, newsecname, "yO", src_xO);
+	status = SetOption(optionout, newsecname, "yO", src_yO);
 
 	//... & global.
 
@@ -488,14 +529,14 @@ if(outputstyle == OUTPUT_GFXPLUSINIS)
 
 	char filecountname[CHARBUF];
 	ZeroMemory(filecountname, CHARBUF * sizeof(char));
-	sprintf(filecountname, "file%d", imagesdone);
+	sprintf(filecountname, "%s%d", fileString, imagesdone + (outputBase0 ? -1 : 0));
 
 	char * fcnameptr = newsecname;
-	status = SetOption(optionout, "globals", filecountname, fcnameptr);
+	status = SetOption(optionout, globalsString, filecountname, fcnameptr);
 
 	// All done, next image please :)
 
-	printf("..done\n");
+	console.Print("..done\n");
 
 	}
 else if(outputstyle == OUTPUT_GFXALLINFO)
@@ -526,7 +567,7 @@ else if(outputstyle == OUTPUT_GFXALLINFO)
 
 	if(((dst_r.x1+1) > finalimage.width) || ((dst_r.y1+1) > finalimage.height))
 		{
-		printf("Final image too small %s %d\n", file, im);	
+		Error::Warn("Final image too small %s %d\n", file, im);	
 		}
 
 	// Draw sprite boxes & origin markers
@@ -543,7 +584,7 @@ else if(outputstyle == OUTPUT_GFXALLINFO)
 
 	dst_x += (width+3) ;
 
-	printf("..done\n");
+	console.Print("..done\n");
 
 	// we don't use this for this style, but keep up to date anyway
 
@@ -589,6 +630,15 @@ Options::Load(filename);
 
 ZeroMemory(varname, CHARBUF * sizeof(char));
 status = GetOption(filename, "global", "spriteCount", num_images, 0);
+
+// set the absoluteOrigins flag
+int value;
+status = GetOption(filename, "global", "absoluteOrigins", value, absoluteOriginsDefault ? 1 : 0);
+absoluteOrigins = (value != 0);
+
+// set the prependGroupName flag
+status = GetOption(filename, "global", "prependGroupName", value, prependGroupNameDefault ? 1 : 0);
+prependGroupName = (value != 0);
 
 // .. & the images pcx file
 
@@ -661,7 +711,7 @@ status = finalimage.SaveToPcx(imagefileout);
 
 if(outputstyle == OUTPUT_GFXPLUSINIS)
 	{
-	status = SetOption(optionout, "globals", "spriteCount", imagesdone);
+	status = SetOption(optionout, globalsString, "spriteCount", imagesdone);
 	Options::Save(optionout);
 	}
 
@@ -669,6 +719,3 @@ if(outputstyle == OUTPUT_GFXPLUSINIS)
 
 return(1);
 }
-
-
-

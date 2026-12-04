@@ -12,5 +12,6 @@ protected:
 };
 
 extern Log err;
+extern Log console;
 
 #endif

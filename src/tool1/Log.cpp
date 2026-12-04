@@ -3,7 +3,8 @@
 
 #include <stdarg.h>
 
-extern Log err("console");
+Log err("console");
+Log console("console");
 
 Log::Log(char *name)
 {
