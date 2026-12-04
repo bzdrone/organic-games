@@ -61,17 +61,21 @@ These pages existed on the original site but are replaced by placeholders.
 ## Source files
 
 `src/` holds the source of the last version of each program, as ordinary files, from
-the author's own copies (zips dated as shown). Compiled programs, build state and
+the author's own copies (dated by the files' own dates, or by the zip where that is
+all there is). `game`, `moveserv`, `servserv`, `tool1` and `lib1` are the later versions
+of that code; `shell`, `tool2`, `splash` and `readme.html` are the 2000 versions, as
+the later code does not carry them. Compiled programs, build state and
 art are not included. The hash covers the folder's file list (each path and the
 hash of its file).
 
 | Folder | Dated | Files | Edited | SHA-256 |
 |---|---|---|---|---|
-| `src/game/` | 2000-08-27 | 86 | yes | `4295fd56bf688c68…` |
-| `src/moveserv/` | 2000-07-30 | 37 | yes | `63352d239fcd1c05…` |
-| `src/servserv/` | 2000-07-17 | 2 | yes | `243dd11b5aabfad5…` |
+| `src/game/` | 2011-01-16 | 172 | yes | `4b07df8366745681…` |
+| `src/moveserv/` | 2004-03-27 | 39 | yes | `3c12db9cb804f63e…` |
+| `src/lib1/` | 2010-09-17 | 20 | yes | `5b7e7f8ac5df05ce…` |
+| `src/servserv/` | 2002-02-18 | 2 | yes | `919ecefff7df4f6b…` |
 | `src/shell/` | 2000-07-25 | 16 | yes | `86963443e5822eba…` |
-| `src/tool1/` | 2000-08-02 | 28 | yes | `c3631b3e189cc801…` |
+| `src/tool1/` | 2003-02-15 | 30 | yes | `3eba9fa77a84106b…` |
 | `src/tool2/` | 2000-03-29 | 35 | yes | `25c7e84f49e16d5d…` |
 | `src/splash/` | 2000-03-25 | 3 | no | `8dbe7706b217063b…` |
 | `src/readme.html` | 2000-07-17 | 1 | yes | `19848b6eb492b9ca…` |

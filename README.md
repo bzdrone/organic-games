@@ -22,18 +22,20 @@ such as other people's email addresses. Every edit is listed in
 [CHANGES.md](CHANGES.md).
 
 `src/` holds the source of the last version of each program as ordinary
-source files. Compiled programs and the original art are not included. The code was placed in
+source files: the game, move server, service server, shared library and one
+tool from the author's later code, and the shell, tool and splash from 2000. Parts
+of it do not build as they stand (see below). Compiled programs and the original art are not included. The code was placed in
 the public domain by its authors; contributors' names in the headers are
 shortened as on the pages.
 
 Links on the pages that once pointed to zip files lead to the matching folder under `src/` here;
 only the latest version of each program is kept.
 
-`tools/` builds the game from `src/game` with MSYS2 into a throwaway `build/` folder (see the notes at the top of
-`tools/CMakeLists.txt`) and draws replacement sprites with `make_sprites.py`. The
-replacement art is code-rendered: an AI coding agent wrote the script that draws
-it (see [AI-ASSISTANCE.md](AI-ASSISTANCE.md)). The game's code is otherwise as archived,
-except one logged line in `WinMain.cpp`.
+`tools/` has an MSYS2 build file and a script (`make_sprites.py`) that draws replacement
+sprites. They were written for the earlier version of the game (82 files) and do not
+yet build the current code, which needs more work. The replacement art is code-rendered: an
+AI coding agent wrote the script that draws it (see [AI-ASSISTANCE.md](AI-ASSISTANCE.md)).
+The code is otherwise as archived, except one logged edit in `WinVideo.cpp`.
 
 Links to outside sites are disabled: `.invalid` is added to each host
 name, because the old sites are gone and their domains may now belong to
