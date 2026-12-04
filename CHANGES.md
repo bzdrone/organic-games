@@ -39,6 +39,8 @@ anyone's credit; see "Privacy, not erasure" in the [README](README.md).
 | `gameco.html` | Reworded one phrase | Author's edit |
 | `game1.html` | Two links to descriptions of the original game replaced with a magazine review and an encyclopedia article | The originals pointed to unofficial copies of the game's manual |
 | `mp.html` | Removed one parenthetical remark | Author's edit |
+| `gameco.html`, `misc.html` | Links to six outside sites checked in December 2026 and found still active (FreeBSD, Gamasutra, flipcode, GameDev.net, Mesa, Housemarque's MIDAS page) left working, with their original addresses | Exception: still lead to the same resource |
+| `airsrc.html`, `misc.html` | Web addresses shown as plain text (12, including addresses already anonymized) disabled by adding `.invalid` to the host name; still-active sites (RoboCup, flipcode, Gamasutra home, GameDev.net) and the author's own old home page address left as written | Same rule as links; the old sites may now belong to others |
 | `airsrc.html`, `bz2.html` | Three IDs in web addresses (a student-style ID and two community-board IDs) replaced with `user-removed`; link text unchanged | Privacy of the people concerned |
 | `airsrc.html`, `gameco.html`, `misc.html` | Account names (`~name`) in web addresses of other people's pages, five in all, replaced with `user-removed`; two plain-text addresses to the same page also disabled with `.invalid`; link text unchanged | Privacy of the people concerned |
 | `gameco.html` | Links to outside sites (30) disabled by adding `.invalid` to each host name; link text unchanged | The old sites are gone and their domains may now belong to others |

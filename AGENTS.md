@@ -42,9 +42,14 @@ the author's history and skills. It is not a revival.
   original address stays readable. Link text is unchanged.
 - Applies to every `http`, `https` and `ftp` link from the original
   pages. Not to `mailto:` or `news:` links.
-- **Exception:** links deliberately added or kept after checking where
-  they lead today (currently the COMPUTE! review and Wikipedia in
-  `game1.html`). Record each exception in `CHANGES.md`.
+- **Plain-text addresses** (not clickable) follow the same rule, except
+  the author's own old addresses, Amit's page and XML namespaces.
+- **Exception:** links deliberately added or kept after checking that
+  they still lead to the same resource today (a live domain is not
+  enough: parked, redirected or reused domains don't qualify). Currently
+  the COMPUTE! review and Wikipedia in `game1.html`, and a few active
+  sites on `gameco.html` and `misc.html`. Record each exception in
+  `CHANGES.md`.
 
 ## TBD markers
 

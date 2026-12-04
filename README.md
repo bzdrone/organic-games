@@ -23,7 +23,8 @@ such as other people's email addresses. Every edit is listed in
 
 Links to outside sites are disabled: `.invalid` is added to each host
 name, because the old sites are gone and their domains may now belong to
-others. The original addresses are kept for reference, except where they
+others. A few links to sites that still exist and still serve the same
+thing were left working; they are listed in [CHANGES.md](CHANGES.md). The original addresses are kept for reference, except where they
 contained a person's name.
 
 ## Privacy, not erasure

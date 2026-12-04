@@ -9,7 +9,7 @@ Pages marked edited differ from the archived copy; see
 
 | File | Archived | Edited | SHA-256 |
 |---|---|---|---|
-| `airsrc.html` | 2003-12-09 | yes | `c20531d00f022b70…` |
+| `airsrc.html` | 2003-12-09 | yes | `4f77bd7cbbdf6fa2…` |
 | `bomb1.html` | 2005-01-28 | yes | `f374c1d18d1de80f…` |
 | `book1.html` | 2003-12-09 | yes | `67dd59d308c28f28…` |
 | `book2.html` | 2003-12-09 | yes | `3fee128296123192…` |
@@ -23,13 +23,13 @@ Pages marked edited differ from the archived copy; see
 | `game1p1.html` | 2004-02-09 | yes | `fcc061e8bf31f995…` |
 | `game1p2.html` | 2004-02-09 | yes | `1d42cb64d1e90a85…` |
 | `game1p3.html` | 2004-07-18 | yes | `e0b342a222b469be…` |
-| `gameco.html` | 2002-04-01 | yes | `0520ae22e93316de…` |
+| `gameco.html` | 2002-04-01 | yes | `850bd6edf42f2ba2…` |
 | `gameparts.html` | 2004-07-19 | yes | `8809340480e36d6c…` |
 | `help.html` | 2004-07-20 | yes | `0c53852ffd2862fa…` |
 | `imgfile1.html` | 2001-05-01 | no | `13690e20aef4f025…` |
 | `index.html` | 2002-02-08 | yes | `65baa3468b3071e9…` |
 | `logic1.html` | 2001-05-02 | no | `8bc53f5127cd6925…` |
-| `misc.html` | 2004-07-20 | yes | `902c5e767ae6b070…` |
+| `misc.html` | 2004-07-20 | yes | `6868d065d651b125…` |
 | `moveserv.html` | 2005-01-20 | yes | `03dffe4ec8dca65a…` |
 | `mp.html` | 2004-07-21 | yes | `901ac38e449e9b88…` |
 | `options1.html` | 2004-07-23 | yes | `d2580f17603202cd…` |
