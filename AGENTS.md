@@ -71,7 +71,7 @@ the author's history and skills. It is not a revival.
   to the `.invalid` rule.
 - Every edit is logged in `CHANGES.md` (one row per kind of edit) and the
   per-folder hashes in `SOURCES.md` are kept current.
-- **Exception to "don't extend": `build/`.** At the author's request it holds
+- **Exception to "don't extend": `tools/`.** At the author's request it holds
   a CMake file (MSYS2, not Visual Studio) and a script that draws replacement
   sprite art, so the game runs. It is kept apart from `src/`, which changes
   only where a build needs it (each change logged). Generated art is labeled

@@ -1,6 +1,7 @@
 # Builds src/game with MSYS2 (UCRT64: g++, cmake, ninja). The sources are not modified.
 #   pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
-#   cmake -S build -B out -G Ninja && cmake --build out
+#   cmake -S tools -B build -G Ninja && cmake --build build
+#   (build/ is a throwaway output folder and is git-ignored)
 cmake_minimum_required(VERSION 3.10)
 project(organic_game2 CXX)
 

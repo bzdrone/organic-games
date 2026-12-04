@@ -29,8 +29,8 @@ shortened as on the pages.
 Links on the pages that once pointed to zip files lead to the matching folder under `src/` here;
 only the latest version of each program is kept.
 
-`build/` builds the game from `src/game` with MSYS2 (see the notes at the top of
-`build/CMakeLists.txt`) and draws replacement sprites with `make_sprites.py`. The
+`tools/` builds the game from `src/game` with MSYS2 into a throwaway `build/` folder (see the notes at the top of
+`tools/CMakeLists.txt`) and draws replacement sprites with `make_sprites.py`. The
 replacement art is code-rendered: an AI coding agent wrote the script that draws
 it (see [AI-ASSISTANCE.md](AI-ASSISTANCE.md)). The game's code is otherwise as archived,
 except one logged line in `WinMain.cpp`.
