@@ -60,7 +60,7 @@ static void HandleKeyEvent(UINT message, UINT wParam, LONG lParam)
 	}
 }
 
-static long APIENTRY WndProc(HWND hWnd, UINT message, UINT wParam, LONG lParam)
+static LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	// handle windows messages
 	if ((message >= WM_MOUSEFIRST) && (message <= WM_MOUSELAST))
