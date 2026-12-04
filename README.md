@@ -21,6 +21,11 @@ the author would rather not republish, and removing personal details
 such as other people's email addresses. Every edit is listed in
 [CHANGES.md](CHANGES.md).
 
+`src/` holds the source of the last version of each program as ordinary
+source files. Compiled programs and art are not included. The code was placed in
+the public domain by its authors; contributors' names in the headers are
+shortened as on the pages.
+
 Links to outside sites are disabled: `.invalid` is added to each host
 name, because the old sites are gone and their domains may now belong to
 others. A few links to sites that still exist and still serve the same

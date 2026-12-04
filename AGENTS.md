@@ -51,6 +51,26 @@ the author's history and skills. It is not a revival.
   sites on `gameco.html` and `misc.html`. Record each exception in
   `CHANGES.md`.
 
+## Source code
+
+- Source lives under `src/` as ordinary files, the latest version of each
+  program only; no zip files, no version history of releases.
+- Not included: compiled programs, class files, build and IDE state,
+  version-control files and sprite art (the art is withheld, author's
+  choice).
+- The redaction rules for pages apply to every file: contributors in
+  headers and comments become a first name in brackets (`[Chuck]`),
+  their emails, handles, initials and job titles are removed; the author
+  appears as "Drone" with the author's email kept; example IP addresses
+  are private-range; old links are disabled.
+- Authors' public-domain notices stay in the headers: the code was placed
+  in the public domain by its authors.
+- Pages that pointed to zips are repointed at a pinned commit of this
+  repository after the source is pushed; links to this repository are an
+  exception to the `.invalid` rule. History is final before pinning.
+- Every edit is logged in `CHANGES.md` (one row per kind of edit) and the
+  per-folder hashes in `SOURCES.md` are kept current.
+
 ## TBD markers
 
 Open questions about a page (publishability, IP, cleanups) are marked in

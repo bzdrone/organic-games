@@ -1,2 +1,3 @@
 # Restored pages are archival: keep their original bytes and line endings.
 site/** -text
+src/** -text

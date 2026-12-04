@@ -57,3 +57,21 @@ These pages existed on the original site but are replaced by placeholders.
 | `chris1.html` | `d05411b6424f5ca0…` |
 | `steve1.html` | `02810d7c847b114e…` |
 | `trent1.html` | `9a8561d22f182330…` |
+
+## Source files
+
+`src/` holds the source of the last version of each program, as ordinary files, from
+the author's own copies (zips dated as shown). Compiled programs, build state and
+art are not included. The hash covers the folder's file list (each path and the
+hash of its file).
+
+| Folder | Dated | Files | Edited | SHA-256 |
+|---|---|---|---|---|
+| `src/game/` | 2000-08-27 | 86 | yes | `492be4795763ca98…` |
+| `src/moveserv/` | 2000-07-30 | 37 | yes | `63352d239fcd1c05…` |
+| `src/servserv/` | 2000-07-17 | 2 | yes | `243dd11b5aabfad5…` |
+| `src/shell/` | 2000-07-25 | 16 | yes | `86963443e5822eba…` |
+| `src/tool1/` | 2000-08-02 | 28 | yes | `c3631b3e189cc801…` |
+| `src/tool2/` | 2000-03-29 | 35 | yes | `25c7e84f49e16d5d…` |
+| `src/splash/` | 2000-03-25 | 3 | no | `8dbe7706b217063b…` |
+| `src/readme.html` | 2000-07-17 | 1 | yes | `19848b6eb492b9ca…` |

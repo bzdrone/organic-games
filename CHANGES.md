@@ -47,3 +47,9 @@ anyone's credit; see "Privacy, not erasure" in the [README](README.md).
 | `work.html` | Links to five employer sites (5) disabled by adding `.invalid` to each host name; link to the resume points to `resume.html`; link text unchanged | The old sites may now belong to others |
 | `gameco.html` | Removed one item from a list of outside projects | Author's edit |
 | `gameco.html` | Links to outside sites (30) disabled by adding `.invalid` to each host name; link text unchanged | The old sites are gone and their domains may now belong to others |
+| `src/` | Added the source of the last version of each program (game, move server, service server, shell, two tools, splash) as ordinary source files, from the author's own copies; no zip files | Author's decision: code is kept as source, latest version only |
+| `src/` | Compiled programs, class files, build and IDE state, version-control files and sprite art not included | Not source; the art is withheld (author's choice) |
+| `src/` | Contributors shown by first name only in file headers (14 files); their email addresses, one handle, initials in change notes and one job title removed or replaced with a first name | Privacy of contributors |
+| `src/` | The author's name in file headers, comments and the readme replaced with "Drone" (27 files); the author's email address kept | Author's edit |
+| `src/readme.html` | Link to the old host disabled with `.invalid`; link to the old forum replaced by the label "[Organic Games forum]"; the author's email no longer a `mailto:` link; file name `.html` | The old sites are gone; same rules as the pages |
+| `src/moveserv/Server.h` | One example IP address replaced by a private-network address | It may have been a real machine |
