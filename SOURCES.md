@@ -4,8 +4,9 @@ The pages in `site/` are restored from copies of the original site kept
 by the Internet Archive's Wayback Machine (fetched 2026-11-30). The
 archive date shows the page existed by then. Where a page was archived
 more than once, the latest copy is used, as the site's final state.
-Pages marked edited differ from the archived copy; see
-[CHANGES.md](CHANGES.md).
+`resume.html` is not in the archive: it comes from the author's own copy,
+dated by the archived page that links to it. Pages marked edited differ from
+the original; see [CHANGES.md](CHANGES.md).
 
 | File | Archived | Edited | SHA-256 |
 |---|---|---|---|
@@ -35,6 +36,7 @@ Pages marked edited differ from the archived copy; see
 | `options1.html` | 2004-07-23 | yes | `d2580f17603202cd…` |
 | `open.html` | 2004-07-22 | yes | `c0912cd0f0b88d5b…` |
 | `recruit.html` | 2005-01-06 | yes | `e65427c7066ea148…` |
+| `resume.html` | 2001-04-30 | yes | `ef4e16906b489cda…` |
 | `rules5.html` | 2005-01-16 | no | `639ce8ce358a73ae…` |
 | `servserv.html` | 2005-01-20 | yes | `03111ccad382a691…` |
 | `setting1.html` | 2005-01-26 | yes | `351d2daf53d82494…` |
@@ -43,6 +45,7 @@ Pages marked edited differ from the archived copy; see
 | `tool1.html` | 2005-01-17 | yes | `a2345e3327333949…` |
 | `tool2.html` | 2005-01-18 | yes | `0a39269e4ec74189…` |
 | `video1.html` | 2001-05-05 | yes | `a4eeccd123164a04…` |
+| `work.html` | 2001-04-30 | yes | `4345de176d782426…` |
 
 ## Placeholders
 
