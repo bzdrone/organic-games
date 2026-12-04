@@ -65,9 +65,10 @@ the author's history and skills. It is not a revival.
   are private-range; old links are disabled.
 - Authors' public-domain notices stay in the headers: the code was placed
   in the public domain by its authors.
-- Pages that pointed to zips are repointed at a pinned commit of this
-  repository after the source is pushed; links to this repository are an
-  exception to the `.invalid` rule. History is final before pinning.
+- Pages that pointed to zips link to the matching folder under `src/` on
+  the `main` branch of this repository (not a tag or commit, so a history
+  rewrite doesn't break them); links to this repository are an exception
+  to the `.invalid` rule.
 - Every edit is logged in `CHANGES.md` (one row per kind of edit) and the
   per-folder hashes in `SOURCES.md` are kept current.
 - **Exception to "don't extend": `build/`.** At the author's request it holds

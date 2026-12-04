@@ -26,6 +26,9 @@ source files. Compiled programs and the original art are not included. The code 
 the public domain by its authors; contributors' names in the headers are
 shortened as on the pages.
 
+Links on the pages that once pointed to zip files lead to the matching folder under `src/` here;
+only the latest version of each program is kept.
+
 `build/` builds the game from `src/game` with MSYS2 (see the notes at the top of
 `build/CMakeLists.txt`) and draws replacement sprites with `make_sprites.py`. The
 replacement art is code-rendered: an AI coding agent wrote the script that draws
