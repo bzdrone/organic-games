@@ -86,7 +86,7 @@ void MoveServer::Init(void)
 		//
 		strcpy(local, server->GetAddress());
 		consoleLog.Print("serving on: %s\n", local);
-		sprintf(req, "add MoveServer.1 %s", strchr(local, ':') + 1);
+		sprintf(req, "add MoveServer.2 %s", strchr(local, ':') + 1);
 		conn->MakeRequest(req);
 		delete conn;
 	}
