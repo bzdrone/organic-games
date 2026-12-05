@@ -51,8 +51,13 @@ add_custom_command(TARGET moveserv POST_BUILD
 
 # The game reads data\*.ini and data\*.pcx relative to its working directory.
 add_custom_command(TARGET game POST_BUILD
-  COMMAND ${CMAKE_COMMAND} -E copy_directory ${SRC}/game/data ${CMAKE_BINARY_DIR}/data
-  COMMAND python ${CMAKE_SOURCE_DIR}/make_sprites.py ${CMAKE_BINARY_DIR}/data/sprites.pcx)
+  COMMAND ${CMAKE_COMMAND} -E copy_directory ${SRC}/game/data ${CMAKE_BINARY_DIR}/data)
+# The replacement sprite sheet is redrawn whenever the script or sprites.ini changes.
+add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/data/sprites.pcx
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/data
+  COMMAND python ${CMAKE_SOURCE_DIR}/make_sprites.py ${CMAKE_BINARY_DIR}/data/sprites.pcx
+  DEPENDS ${CMAKE_SOURCE_DIR}/make_sprites.py ${SRC}/game/data/sprites.ini)
+add_custom_target(sprites ALL DEPENDS ${CMAKE_BINARY_DIR}/data/sprites.pcx)
 
 # Runtime DLLs from the compiler's folder, so game.exe runs without MSYS2 on PATH.
 get_filename_component(TOOLBIN ${CMAKE_CXX_COMPILER} DIRECTORY)

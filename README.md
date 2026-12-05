@@ -32,7 +32,7 @@ Links on the pages that once pointed to zip files lead to the matching folder un
 only the latest version of each program is kept.
 
 `tools/` has an MSYS2 build file and a script (`make_sprites.py`) that draws replacement
-sprites. The game, with the shared library and move server, builds with them and shows its
+sprites for all the objects in the game. The game, with the shared library and move server, builds with them and shows its
 menu, and the stand-alone move server builds and listens on its port; the other programs are not built yet. The replacement art is code-rendered: an
 AI coding agent wrote the script that draws it (see [AI-ASSISTANCE.md](AI-ASSISTANCE.md)),
 and the same agent wrote the XInput controller module. The code is otherwise as archived,
