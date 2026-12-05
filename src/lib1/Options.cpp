@@ -203,7 +203,7 @@ bool TextBuffer::LoadFromFile(char * filename)
     err.Print("Error Allocating Memory for file %s\n", filename);
   }
   
-  memset(d, dsize+2, 0);
+  memset(d, 0, dsize+2);
   
   int numchars = 0;
   
@@ -283,7 +283,7 @@ bool TextBuffer::NextLine()
 	 lsize = len;
      }
 
-   memset(l, lsize+2, 0);
+   memset(l, 0, lsize+2);
    Strncpy(l, &(d[start]), len);
 
    return(1);
