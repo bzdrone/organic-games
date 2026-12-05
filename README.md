@@ -56,3 +56,10 @@ working link restored, contact the maintainer through this repository
 (for example by opening an issue) and it will be added back.
 
 AI tools help with this project; see [AI-ASSISTANCE.md](AI-ASSISTANCE.md).
+
+## License
+
+The code and the author's own writing are in the public domain; see [LICENSE](LICENSE).
+That does not cover other people's words that the pages quote (messages, mailing-list
+and newsgroup posts, shown by first name only), nor third-party material the pages
+mention or link to; those stay with their owners.
