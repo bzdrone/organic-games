@@ -323,6 +323,7 @@ CreateSessionTask *Session::StartCreate(ServerList *serverList)
 CreateSessionTaskP::CreateSessionTaskP(ServerList *serverList0)
 {
 	isDone = false;
+	moveServer = NULL;
 	serverList = serverList0;
 
 	// if there are no move servers then create a local session
